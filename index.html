@@ -4260,15 +4260,26 @@ function renderSangahaBox() {
         <span class="bdg" style="font-size:0.72rem;">${isJsonLoaded ? "Online JSON" : "Offline Data"}</span>
       </div>
       <select class="fm" onchange="setExpChap(this.value)">${opts}</select>
+      
       <div class="citta-main-group" style="margin-top:10px;">
         <div class="citta-main-title" style="color:var(--gold);">
           <span>${chap.myanmar_title}</span>
           <span class="bdg">${chap.pali_title}</span>
         </div>
-        <p class="sub" style="margin:0 0 10px 0; color:var(--ink);">
+        
+        <p class="sub" style="margin:0 0 12px 0; color:var(--ink);">
           <strong>အနှစ်ချုပ်-</strong> ${chap.overview}
         </p>
-        ${topics}
+
+        <!-- အနှစ်ချုပ်အောက်တွင် နှိပ်မှပွင့်မည့် အကျယ်ရှင်းလင်းချက် အကွက် -->
+        <details style="margin-top:8px; border-top:1px dashed var(--ln); padding-top:6px;">
+          <summary style="font-weight:700; color:var(--ac); font-size:0.95rem; padding:6px 4px;">
+            📖 ခေါင်းစဉ်အလိုက် အကျယ်ရှင်းလင်းချက် ဖတ်ရှုရန် (${(chap.topics || []).length} ခု)
+          </summary>
+          <div style="margin-top:8px;">
+            ${topics}
+          </div>
+        </details>
       </div>
     </div>
   `;
