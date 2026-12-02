@@ -1159,13 +1159,23 @@ const progLine = () => {
   return `<div class="note">မှတ်ထားချက် - မှန်ပြီး ${m} · ပြန်ကျက်ရန် ${w} <button class="chip" data-rs="1" style="margin-left:6px">ရှင်းမည်</button></div>`;
 };
 function studyHome() {
+  // ကျက်နေသည့် ခေါင်းစဉ်အလိုက် ရှင်းလင်းချက် အခန်းနံပါတ် ချိတ်ဆက်ပေးခြင်း
+  const chapMap = { citta: 0, cet: 1, vithi: 3, rupa: 5, basic: 6 };
+  const targetChap = chapMap[ST.d] ?? 0;
+
   const q = ST.q || (ST.q = nextQ(ST.d));
   if (ST.m == "card") {
     let h = `<div class="chips">${[["citta", "စိတ်"], ["cet", "စေတသိက်"], ["vithi", "ဝီထိ"], ["rupa", "ရုပ်"], ["basic", "အခြေခံ အုပ်စုများ"]].map(([k, n]) => `<button class="chip ${ST.d == k ? "on" : ""}" data-sd="${k}">${n}</button>`).join("")}</div>` +
       `<div class="seg" style="margin:10px 0"><button data-sm="card" aria-pressed="true">ကျက်ရန်</button><button data-sm="quiz" aria-pressed="false">စမ်းဖြေရန်</button></div>` +
       `<div class="note">မှန်ကန်/မှတ်မိ ${bm(ST.s)} / ${bm(ST.t)}</div>${progLine()}`;
     h += `<button class="it" style="min-height:160px;text-align:center;padding:24px" data-sf="1"><b>${q.q}</b>${ST.f ? `<div class="note" style="margin-top:12px">အဖြေ</div><div style="font-weight:700;margin-top:4px">${q.a}</div>` : `<small style="margin-top:12px;display:block">နှိပ်၍ အဖြေကြည့်ပါ</small>`}</button>`;
-    if (ST.f) h += `<div class="chips" style="justify-content:center;margin-top:10px"><button class="chip" data-sn="0">ပြန်ကျက်ရန်</button><button class="chip on" data-sn="1">မှတ်မိပြီ</button></div>`;
+    if (ST.f) {
+      h += `<div class="chips" style="justify-content:center;margin-top:10px">` +
+           `<button class="chip" data-sn="0">ပြန်ကျက်ရန်</button>` +
+           `<button class="chip on" data-sn="1">မှတ်မိပြီ</button>` +
+           `<button class="chip" data-t="exp" onclick="expChapIdx=${targetChap}">📖 ရှင်းလင်းချက်</button>` +
+           `</div>`;
+    }
     return h;
   }
   const topicLabel = { citta: "စိတ်", cet: "စေတသိက်", rupa: "ရုပ်", vithi: "ဝီထိ", basic: "အခြေခံ အုပ်စုများ" }[ST.d] || "";
@@ -1179,7 +1189,10 @@ function studyHome() {
         const ok = o == q.a;
         return `<button class="it" data-so="${i}" ${dn ? "disabled" : ""} style="font-size:1rem;font-weight:400;line-height:1.75;${dn && ok ? "border-left-color:#1F7A5C;font-weight:700;background:var(--tint)" : dn && i == q.g ? "border-left-color:#B3342B" : ""}">${dn ? (ok ? "✓ " : i == q.g ? "✗ " : "") : ""}${o}</button>`;
       }).join("") +
-      (dn ? `<button class="chip on" data-sn="x" style="margin-top:10px">ရှေ့ဆက်မည်</button>` : "") +
+      (dn ? `<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">` +
+            `<button class="chip on" data-sn="x">ရှေ့ဆက်မည်</button>` +
+            `<button class="chip" data-t="exp" onclick="expChapIdx=${targetChap}">📖 ရှင်းလင်းချက် ဖတ်ရန်</button>` +
+            `</div>` : "") +
     `</div>`;
 }
 
@@ -4180,7 +4193,7 @@ window.addEventListener("DOMContentLoaded", () => {
   syncExamBankFromApi();
 });
 
-// အဘိဓမ္မတ္ထသင်္ဂဟ အခန်း (၉) ခန်း ဒေတာ
+// ၁။ အရန်သိမ်းထားသော ဒေတာ (အင်တာနက်မရှိချိန် သို့မဟုတ် JSON မတင်ရသေးချိန်တွင် ပြရန်)
 const SANGAHA_DATA = [
   {
     chapter_number: "၁",
@@ -4192,90 +4205,34 @@ const SANGAHA_DATA = [
       { topic_title: "မဟဂ္ဂုတ်စိတ် (၂၇) ပါး", explanation: "ဈာန်ရပုဂ္ဂိုလ်များ၏ စိတ်များဖြစ်သည်။ ရူပါဝစရစိတ် (၁၅) ပါး နှင့် အရူပါဝစရစိတ် (၁၂) ပါးတို့ ပါဝင်သည်။" },
       { topic_title: "လောကုတ္တရာစိတ် (၈ / ၄၀) ပါး", explanation: "နိဗ္ဗာန်ကို အာရုံပြုသော မဂ်စိတ် (၄) ပါး နှင့် ဖိုလ်စိတ် (၄) ပါး (ဈာန်အပြားဖြင့် ၄၀) တို့ ဖြစ်သည်။" }
     ]
-  },
-  {
-    chapter_number: "၂",
-    myanmar_title: "စေတသိက်ပိုင်း",
-    pali_title: "စေတသိကပရိစ္ဆေဒ",
-    overview: "စိတ်နှင့်အတူ ဖြစ်ပျက်၍ စိတ်ကို ခြယ်လှယ်တတ်သော စေတသိက် (၅၂) ပါး နှင့် ယှဉ်တွဲပုံ (သမ္ပယောဂနည်း) တို့ကို ပြဆိုသော အပိုင်းဖြစ်သည်။",
-    topics: [
-      { topic_title: "အညသမာန်းစေတသိက် (၁၃) ပါး", explanation: "ကုသိုလ်စိတ်ရော အကုသိုလ်စိတ်နှင့်ပါ ယှဉ်နိုင်သော သဗ္ဗစိတ္တသာဓာရဏ (၇) ပါး နှင့် ပကိဏ်း (၆) ပါး ဖြစ်သည်။" },
-      { topic_title: "အကုသိုလ်စေတသိက် (၁၄) ပါး", explanation: "အကုသိုလ်စိတ် (၁၂) ပါး၌သာ ယှဉ်သော မောဟ၊ လောဘ၊ ဒေါသ စသည့် တရားဆိုးများ ဖြစ်သည်။" },
-      { topic_title: "သောဘဏစေတသိက် (၂၅) ပါး", explanation: "ကုသိုလ်၊ ဝိပါက်၊ ကြိယာ ဟူသော တင့်တယ်ကောင်းမြတ်သည့် စိတ်များ၌သာ ယှဉ်သော သဒ္ဓါ၊ သတိ၊ ပညာ စသည့် တရားများ ဖြစ်သည်။" }
-    ]
-  },
-  {
-    chapter_number: "၃",
-    myanmar_title: "ပကိဏ်းပိုင်း",
-    pali_title: "ပကိဏ္ဏကပရိစ္ဆေဒ",
-    overview: "စိတ်နှင့် စေတသိက်တို့ကို ဝေဒနာ၊ ဟိတ်၊ ကိစ္စ၊ ဒွါရ၊ အာရုံ၊ ဝတ္ထု ဟူသော ရှုထောင့် (၆) မျိုးဖြင့် ရောပြွမ်းဝေဖန် ပြဆိုသော အပိုင်းဖြစ်သည်။",
-    topics: [
-      { topic_title: "ကိစ္စ (၁၄) ပါး", explanation: "ပဋိသန္ဓေ၊ ဘဝင်၊ အာဝဇ္ဇန်း၊ ဒဿန... ဇော၊ တဒါရုံ၊ စုတိ ဟူသော စိတ်တို့၏ လုပ်ငန်းတာဝန် (၁၄) မျိုး ဖြစ်သည်။" },
-      { topic_title: "တဒါလမ္ဗဏ (တဒါရုံ) ကိစ္စ", explanation: "ကာမဇော (၂၉) ပါးနောက်တွင် ကာမပုဂ္ဂိုလ်အား ကာမအာရုံ ထင်လာသောအခါ တဒါရုံစိတ် (၁၁) ပါး (သန္တီရဏ ၃ + မဟာဝိပါက် ၈) က ၂ ကြိမ် ဆက်လက်အာရုံခံစားခြင်း ဖြစ်သည်။" }
-    ]
-  },
-  {
-    chapter_number: "၄",
-    myanmar_title: "ဝီထိပိုင်း",
-    pali_title: "ဝီထိပရိစ္ဆေဒ",
-    overview: "မျက်စိ၊ နား၊ နှာခေါင်း၊ လျှာ၊ ကိုယ်၊ စိတ် ဟူသော တံခါး (၆) ပေါက်၌ စိတ်အစဉ် ဖြစ်ပေါ်ပုံ အဆင့်ဆင့်ကို ပြဆိုသော အပိုင်းဖြစ်သည်။",
-    topics: [
-      { topic_title: "ပဉ္စဒွါရဝီထိ", explanation: "အာရုံအားကောင်းမှုအလိုက် အတိမဟန္တာရုံ၊ မဟန္တာရုံ၊ ပရိတ္တာရုံ နှင့် အတိပရိတ္တာရုံ ဝီထိ ဟူ၍ (၄) မျိုး ကွဲပြားသည်။" },
-      { topic_title: "မနောဒွါရဝီထိ", explanation: "စိတ်တံခါး၌ ဖြစ်သော ဝီထိဖြစ်ပြီး ဝိဘူတာရုံဝီထိ (တဒါရုံကျ) နှင့် အဝိဘူတာရုံဝီထိ (ဇောနောင် ဘဝင်ကျ) ဟူ၍ ရှိသည်။" }
-    ]
-  },
-  {
-    chapter_number: "၅",
-    myanmar_title: "ဝီထိမုတ်ပိုင်း",
-    pali_title: "ဝီထိမုတ္တပရိစ္ဆေဒ",
-    overview: "ဝီထိစိတ်အစဉ်မှ လွတ်သော ပဋိသန္ဓေ၊ ဘဝင်၊ စုတိ စိတ်များ၊ ဘုံ (၃၁) ဘုံ နှင့် ကံတရားတို့၏ အကျိုးပေးပုံကို ပြဆိုသော အပိုင်းဖြစ်သည်။",
-    topics: [
-      { topic_title: "ဘုံ (၃၁) ဘုံ", explanation: "အပါယ် (၄) ဘုံ၊ ကာမသုဂတိ (၇) ဘုံ၊ ရူပ (၁၆) ဘုံ နှင့် အရူပ (၄) ဘုံ တို့ ဖြစ်သည်။" },
-      { topic_title: "ကံ (၄) မျိုး အုပ်စု", explanation: "ကိစ္စစတုက္က (ဇနက၊ ဥပတ္ထမ္ဘက၊ ဥပပီဠက၊ ဥပဃာတက) စသည်ဖြင့် ကံတရားတို့၏ အလုပ်လုပ်ပုံ ဖြစ်သည်။" }
-    ]
-  },
-  {
-    chapter_number: "၆",
-    myanmar_title: "ရုပ်ပိုင်း",
-    pali_title: "ရူပပရိစ္ဆေဒ",
-    overview: "ဖောက်ပြန်ပျက်စီးတတ်သော ရုပ်တရား (၂၈) ပါး၏ သဘာဝ၊ ဖြစ်ကြောင်းတရား (၄) ပါး နှင့် ကလာပ်ဖွဲ့စည်းပုံတို့ကို ပြဆိုသော အပိုင်းဖြစ်သည်။",
-    topics: [
-      { topic_title: "မဟာဘုတ် (၄) ပါး နှင့် ဥပါဒါရုပ် (၂၄) ပါး", explanation: "ပထဝီ၊ အာပေါ၊ တေဇော၊ ဝါယော ဟူသော အခြေခံဓာတ်ကြီး (၄) ပါး နှင့် ယင်းကို မှီဖြစ်သော ရုပ် (၂၄) ပါး ဖြစ်သည်။" },
-      { topic_title: "ရုပ်ဖြစ်ကြောင်း (၄) ပါး", explanation: "ကံ၊ စိတ်၊ ဥတု၊ အာဟာရ ဟူသော အကြောင်းတရား (၄) ပါးကြောင့် ရုပ်တရားများ ဖြစ်ပေါ်လာပုံ ဖြစ်သည်။" }
-    ]
-  },
-  {
-    chapter_number: "၇",
-    myanmar_title: "သမုစ္စည်းပိုင်း",
-    pali_title: "သမုစ္စယပရိစ္ဆေဒ",
-    overview: "ပရမတ္ထတရားတို့ကို အကုသိုလ်၊ မိဿက၊ ဗောဓိပက္ခိယ နှင့် သဗ္ဗသင်္ဂဟ ဟူ၍ အုပ်စု (၄) စုခွဲကာ ပေါင်းရုံးပြဆိုသော အပိုင်းဖြစ်သည်။",
-    topics: [
-      { topic_title: "ဗောဓိပက္ခိယတရား (၃၇) ပါး", explanation: "သတိပဋ္ဌာန် (၄)၊ သမ္မပ္ပဓာန် (၄)၊ ဣဒ္ဓိပါဒ် (၄)၊ ဣန္ဒြေ (၅)၊ ဗိုလ် (၅)၊ ဗောဇ္ဈင် (၇) နှင့် မဂ္ဂင် (၈) ပါးတို့ ဖြစ်သည်။" }
-    ]
-  },
-  {
-    chapter_number: "၈",
-    myanmar_title: "ပစ္စည်းပိုင်း",
-    pali_title: "ပစ္စယပရိစ္ဆေဒ",
-    overview: "အကြောင်းတရားနှင့် အကျိုးတရားတို့ ကျေးဇူးပြုပုံကို ပဋိစ္စသမုပ္ပါဒ်နည်း နှင့် ပဋ္ဌာန်း (၂၄) ပစ္စည်းနည်းတို့ဖြင့် ပြဆိုသော အပိုင်းဖြစ်သည်။",
-    topics: [
-      { topic_title: "ပဋိစ္စသမုပ္ပါဒ် အင်္ဂါ (၁၂) ပါး", explanation: "အဝိဇ္ဇာကြောင့် သင်္ခါရ ဖြစ်ပုံမှစ၍ သံသရာစက်ဝန်း လည်ပတ်ပုံ အကြောင်းအကျိုး ဆက်စပ်မှု ဖြစ်သည်။" },
-      { topic_title: "ပဋ္ဌာန်း (၂၄) ပစ္စည်း", explanation: "ဟေတုပစ္စယော၊ အာရမ္မဏပစ္စယော စသည်ဖြင့် အကြောင်းတရားက အကျိုးတရားအား ကျေးဇူးပြုပုံ (၂၄) နည်း ဖြစ်သည်။" }
-    ]
-  },
-  {
-    chapter_number: "၉",
-    myanmar_title: "ကမ္မဋ္ဌာန်းပိုင်း",
-    pali_title: "ကမ္မဋ္ဌာနပရိစ္ဆေဒ",
-    overview: "စိတ်တည်ငြိမ်မှု ရရှိစေသော သမထကမ္မဋ္ဌာန်း (၄၀) နှင့် ဉာဏ်အမြင် ပွင့်လင်းစေသော ဝိပဿနာကမ္မဋ္ဌာန်းတို့ကို ပြဆိုသော အပိုင်းဖြစ်သည်။",
-    topics: [
-      { topic_title: "သမထကမ္မဋ္ဌာန်း (၄၀)", explanation: "ကသိုဏ်း (၁၀)၊ အသုဘ (၁၀)၊ အနုဿတိ (၁၀)၊ အပ္ပမညာ (၄)၊ အာဟာရေပဋိကူလသညာ (၁)၊ စတုဓာတုဝဝတ္ထာန် (၁) နှင့် အရူပ (၄) ပါး ဖြစ်သည်။" },
-      { topic_title: "ဝိပဿနာဉာဏ်စဉ် (၁၀) ပါး", explanation: "သမ္မသနဉာဏ်မှ စ၍ အနုလောမဉာဏ် အထိ ရုပ်နာမ်တို့၏ အနိစ္စ၊ ဒုက္ခ၊ အနတ္တ လက္ခဏာကို ထိုးထွင်းသိမြင်ပုံ ဖြစ်သည်။" }
-    ]
   }
 ];
 
+// ၂။ GitHub ပေါ်ရှိ JSON ဖိုင် URL လိပ်စာ (သင်တင်ထားသော ဖိုင်အမည်အတိုင်း ထားပါ)
+const SANGAHA_JSON_URL = "https://github.io";
+
+let LIVE_SANGAHA_DATA = [...SANGAHA_DATA];
+let isJsonLoaded = false;
 let expChapIdx = 0;
+
+// ၃။ URL မှ JSON ဖိုင်ကို အလိုအလျောက် လှမ်းယူခြင်း
+fetch(SANGAHA_JSON_URL)
+  .then(res => {
+    if (!res.ok) throw new Error("JSON ဖိုင် ရှာမတွေ့ပါ");
+    return res.json();
+  })
+  .then(data => {
+    if (data && Array.isArray(data.chapters)) {
+      LIVE_SANGAHA_DATA = data.chapters;
+      isJsonLoaded = true;
+      if (typeof tab !== "undefined" && tab === "exp") {
+        render(); // ရှင်းလင်းချက် စာမျက်နှာ ဖွင့်ထားပါက ချက်ချင်း အသစ်ပြောင်းပြမည်
+      }
+    }
+  })
+  .catch(() => {
+    console.log("Using offline fallback data");
+  });
 
 function setExpChap(val) {
   expChapIdx = Number(val);
@@ -4283,12 +4240,13 @@ function setExpChap(val) {
 }
 
 function renderSangahaBox() {
-  const chap = SANGAHA_DATA[expChapIdx] || SANGAHA_DATA[0];
-  let opts = SANGAHA_DATA.map((c, i) => 
+  const chap = LIVE_SANGAHA_DATA[expChapIdx] || LIVE_SANGAHA_DATA[0];
+  
+  let opts = LIVE_SANGAHA_DATA.map((c, i) => 
     `<option value="${i}" ${i === expChapIdx ? "selected" : ""}>အခန်း (${c.chapter_number}) - ${c.myanmar_title} (${c.pali_title})</option>`
   ).join("");
 
-  let topics = chap.topics.map(t => `
+  let topics = (chap.topics || []).map(t => `
     <details class="ce-group">
       <summary style="padding:4px 2px; font-size:0.92rem;">${t.topic_title}</summary>
       <div class="note" style="color:var(--ink); font-size:0.9rem; white-space:pre-line; padding-top:6px; border-top:1px dashed var(--ln);">${t.explanation}</div>
@@ -4297,6 +4255,10 @@ function renderSangahaBox() {
 
   return `
     <div class="box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span class="note" style="margin:0;">သင်္ဂြိုဟ် (၉) ပိုင်း ရှင်းလင်းချက်</span>
+        <span class="bdg" style="font-size:0.72rem;">${isJsonLoaded ? "Online JSON" : "Offline Data"}</span>
+      </div>
       <select class="fm" onchange="setExpChap(this.value)">${opts}</select>
       <div class="citta-main-group" style="margin-top:10px;">
         <div class="citta-main-title" style="color:var(--gold);">
