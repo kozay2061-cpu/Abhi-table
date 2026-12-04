@@ -502,6 +502,27 @@ textarea.fm{min-height:120px;resize:vertical;line-height:1.7}
   flex:1;height:auto;border:0;border-radius:0;
 }
 
+
+.pdf-confirm-backdrop{
+  position:fixed;inset:0;z-index:10000;background:rgba(10,10,30,.62);
+  display:flex;align-items:center;justify-content:center;padding:18px;
+}
+.pdf-confirm-box{
+  width:100%;max-width:340px;background:var(--sf);color:var(--ink);
+  border:1.5px solid var(--gold);border-radius:18px;padding:18px 18px 16px;
+  box-shadow:0 12px 32px rgba(0,0,0,.35);text-align:center;
+}
+.pdf-confirm-title{
+  font-weight:700;font-size:1.05rem;margin-bottom:8px;color:var(--ink);line-height:1.5;
+}
+.pdf-confirm-sub{
+  font-size:0.86rem;color:var(--mu);margin-bottom:16px;line-height:1.55;
+  word-break:break-word;
+}
+.pdf-confirm-actions{
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+}
+
 </style>
 </head>
 <body>
@@ -25798,9 +25819,25 @@ let PDF_STATE = {
   showAddForm: false,
   addErr: "",
   delConfirmId: null,
+  confirmDlItem: null, // { id, title, url, action }
+  downloadedIds: {},
   localItems: [],
   customItems: []
 };
+
+try {
+  const savedDl = localStorage.getItem("abhi_downloaded_pdfs");
+  if (savedDl) {
+    const parsedDl = JSON.parse(savedDl);
+    if (parsedDl && typeof parsedDl === "object") PDF_STATE.downloadedIds = parsedDl;
+  }
+} catch (_) {}
+
+function saveDownloadedPdfs() {
+  try {
+    localStorage.setItem("abhi_downloaded_pdfs", JSON.stringify(PDF_STATE.downloadedIds));
+  } catch (_) {}
+}
 
 try {
   const savedPdfs = localStorage.getItem("abhi_custom_pdfs");
@@ -25828,13 +25865,61 @@ function getPdfViewerUrl(url, mode) {
   return url;
 }
 
+let PDFJS_LOADING = null;
+function ensurePdfJs() {
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if (PDFJS_LOADING) return PDFJS_LOADING;
+  PDFJS_LOADING = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    s.onload = () => {
+      if (window.pdfjsLib) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        resolve(window.pdfjsLib);
+      } else reject(new Error("pdfjsLib not found"));
+    };
+    s.onerror = () => reject(new Error("PDF.js load failed"));
+    document.head.appendChild(s);
+  });
+  return PDFJS_LOADING;
+}
+
+const LOCAL_PDF_RENDER = { doc: null, url: "", page: 1, scale: 1.3 };
+async function renderLocalPdfCanvas(url) {
+  const wrap = document.getElementById("localPdfCanvasWrap");
+  const statusEl = document.getElementById("localPdfStatus");
+  const canvas = document.getElementById("localPdfCanvas");
+  if (!wrap || !canvas) return;
+  try {
+    if (statusEl) statusEl.textContent = "PDF ဖွင့်နေပါသည်...";
+    const pdfjsLib = await ensurePdfJs();
+    if (LOCAL_PDF_RENDER.url !== url || !LOCAL_PDF_RENDER.doc) {
+      LOCAL_PDF_RENDER.doc = await pdfjsLib.getDocument(url).promise;
+      LOCAL_PDF_RENDER.url = url;
+      LOCAL_PDF_RENDER.page = 1;
+    }
+    const doc = LOCAL_PDF_RENDER.doc;
+    const pNum = Math.max(1, Math.min(doc.numPages, LOCAL_PDF_RENDER.page));
+    LOCAL_PDF_RENDER.page = pNum;
+    const page = await doc.getPage(pNum);
+    const vp = page.getViewport({ scale: LOCAL_PDF_RENDER.scale });
+    canvas.width = vp.width;
+    canvas.height = vp.height;
+    await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+    if (statusEl) statusEl.textContent = `စာမျက်နှာ ${bm(pNum)} / ${bm(doc.numPages)}`;
+  } catch (err) {
+    wrap.innerHTML = `<iframe class="pdf-frame" src="${escMedia(url)}" title="Local PDF"></iframe>`;
+  }
+}
+
 function renderPdfViewerBox(it, isModal) {
   const isBlob = /^blob:/i.test(it.url);
   const effectiveMode = isBlob ? "direct" : PDF_STATE.mode;
   const frameSrc = getPdfViewerUrl(it.url, effectiveMode);
+  const isDlDone = Boolean(PDF_STATE.downloadedIds[it.id] || PDF_STATE.downloadedIds[it.url]);
   const modeBtns = isBlob ? "" : (
     `<button type="button" class="chip ${effectiveMode === "gview" ? "on" : ""}" data-pdfmode="gview">📄 Google Viewer</button>` +
-    `<button type="button" class="chip ${effectiveMode === "direct" ? "on" : ""}" data-pdfmode="direct">🌐 တိုက်ရိုက်</button>`
+    `<button type="button" class="chip ${effectiveMode === "direct" ? "on" : ""}" data-pdfdl="${escMedia(it.id)}">⬇ ဒေါင်းလော့ရယူရန်${isDlDone ? " ✓" : ""}</button>`
   );
   const fullBtn = isModal
     ? `<button type="button" class="chip on" data-pdffull="">✕ ပိတ်မည်</button>`
@@ -25842,6 +25927,27 @@ function renderPdfViewerBox(it, isModal) {
   const extBtn = !isBlob
     ? `<a class="chip" href="${escMedia(it.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">🔗 Tab အသစ်</a>`
     : `<a class="chip" href="${escMedia(it.url)}" download="${escMedia(it.title)}.pdf" style="text-decoration:none">⬇ Download</a>`;
+
+  const bodyContent = isBlob
+    ? `<div id="localPdfCanvasWrap" style="text-align:center">` +
+        `<div style="display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:8px">` +
+          `<button type="button" class="chip" data-lpdfnav="-1">◀ ရှေ့</button>` +
+          `<span id="localPdfStatus" style="font-size:0.86rem;font-weight:700">ဖွင့်နေပါသည်...</span>` +
+          `<button type="button" class="chip" data-lpdfnav="1">နောက် ▶</button>` +
+          `<button type="button" class="chip" data-lpdfzoom="-0.2">➖</button>` +
+          `<button type="button" class="chip" data-lpdfzoom="0.2">➕</button>` +
+        `</div>` +
+        `<div style="overflow:auto;max-height:${isModal ? "calc(100vh - 110px)" : "70vh"};border:1px solid var(--ln);border-radius:10px;background:#fff">` +
+          `<canvas id="localPdfCanvas" style="max-width:100%;height:auto"></canvas>` +
+        `</div>` +
+      `</div>`
+    : `<iframe class="pdf-frame" src="${escMedia(frameSrc)}" title="${escMedia(it.title)}"></iframe>`;
+
+  if (isBlob) {
+    setTimeout(() => renderLocalPdfCanvas(it.url), 30);
+  }
+
+  const hintNote = isBlob ? "" : `<div style="margin-top:6px;font-size:0.82rem;color:var(--mu);line-height:1.55">⚠️ <b>“This file is too large to preview”</b> ဟုပေါ်ပါက ဖိုင်ဆိုဒ်ကြီး (25MB အထက်) ဖြစ်သောကြောင့် <b>“⬇ ဒေါင်းလော့ရယူရန်”</b> သို့မဟုတ် <b>“🔗 Tab အသစ်”</b> ဖြင့် ဖွင့်/ဒေါင်းယူပါ။ Download ရယူပြီးပါက အပေါ်ရှိ <b>“📂 စက်ထဲမှ PDF ဖတ်ရန်”</b> ဖြင့် ဤ App ထဲတွင် ပြန်ဖတ်နိုင်ပါသည်။</div>`;
 
   if (isModal) {
     return `<div class="pdf-modal" id="pdfModalOverlay">` +
@@ -25851,7 +25957,9 @@ function renderPdfViewerBox(it, isModal) {
           modeBtns + extBtn + fullBtn +
         `</div>` +
       `</div>` +
-      `<iframe class="pdf-frame" src="${escMedia(frameSrc)}" title="${escMedia(it.title)}"></iframe>` +
+      `<div style="flex:1;overflow:auto;display:flex;flex-direction:column">` +
+        bodyContent +
+      `</div>` +
     `</div>`;
   }
 
@@ -25859,8 +25967,8 @@ function renderPdfViewerBox(it, isModal) {
     `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px">` +
       modeBtns + fullBtn + extBtn +
     `</div>` +
-    `<iframe class="pdf-frame" src="${escMedia(frameSrc)}" title="${escMedia(it.title)}"></iframe>` +
-    `<div style="margin-top:6px;font-size:0.82rem;color:var(--mu);line-height:1.5">💡 စာမျက်နှာမပေါ်ပါက “Google Viewer” သို့မဟုတ် “တိုက်ရိုက်” ခလုတ်ကို ပြောင်းနှိပ်ပါ (သို့မဟုတ် “🔗 Tab အသစ်” ဖြင့် ဖွင့်ဖတ်နိုင်ပါသည်)။</div>` +
+    bodyContent +
+    hintNote +
   `</div>`;
 }
 
@@ -25951,8 +26059,26 @@ function pdfHome() {
     `</div>` +
     addFormHtml +
   `</div>`;
+  let confirmHtml = "";
+  if (PDF_STATE.confirmDlItem) {
+    const ci = PDF_STATE.confirmDlItem;
+    const already = Boolean(PDF_STATE.downloadedIds[ci.id] || PDF_STATE.downloadedIds[ci.url]);
+    const msgTitle = already ? "ဒေါင်းပြီးပါပြီ၊ ထပ်ဒေါင်းလော့ ယူမလား?" : "ဒေါင်းလော့ ရယူမလား?";
+    const okLabel = already ? "⬇ ထပ်ဒေါင်းလော့ ယူမည်" : "⬇ ဒေါင်းလော့ ရယူမည်";
+    confirmHtml = `<div class="pdf-confirm-backdrop" id="pdfConfirmBackdrop">` +
+      `<div class="pdf-confirm-box" role="dialog" aria-modal="true">` +
+        `<div class="pdf-confirm-title">📥 ${msgTitle}</div>` +
+        `<div class="pdf-confirm-sub">${escMedia(ci.title)}</div>` +
+        `<div class="pdf-confirm-actions">` +
+          `<button type="button" class="chip on" id="pdfConfirmDlOk">${okLabel}</button>` +
+          `<button type="button" class="chip" id="pdfConfirmDlCancel">မယူပါ</button>` +
+        `</div>` +
+      `</div>` +
+    `</div>`;
+  }
   h += `<div id="pdfList">${renderPdfListHtml()}</div>`;
   h += modalHtml;
+  h += confirmHtml;
   return h;
 }
 
@@ -27020,9 +27146,35 @@ $("app").onclick = e => {
   if (b.dataset.pdfcat !== undefined) { PDF_STATE.cat = b.dataset.pdfcat; render(); return; }
   if (b.dataset.pdfopen !== undefined) {
     PDF_STATE.activeId = (PDF_STATE.activeId === b.dataset.pdfopen) ? null : b.dataset.pdfopen;
+    PDF_STATE.mode = "gview";
     const pl = document.getElementById("pdfList");
     if (pl) pl.innerHTML = renderPdfListHtml();
     else render();
+    return;
+  }
+  if (b.dataset.pdfdl !== undefined) {
+    const targetItem = getAllPdfItems().find(x => x.id === b.dataset.pdfdl);
+    if (targetItem) {
+      PDF_STATE.confirmDlItem = targetItem;
+      render();
+    }
+    return;
+  }
+  if (b.id === "pdfConfirmDlCancel") {
+    PDF_STATE.confirmDlItem = null;
+    render();
+    return;
+  }
+  if (b.id === "pdfConfirmDlOk") {
+    const ci = PDF_STATE.confirmDlItem;
+    PDF_STATE.confirmDlItem = null;
+    if (ci) {
+      PDF_STATE.downloadedIds[ci.id] = true;
+      PDF_STATE.downloadedIds[ci.url] = true;
+      saveDownloadedPdfs();
+      PDF_STATE.mode = "direct";
+    }
+    render();
     return;
   }
   if (b.dataset.pdfmode !== undefined) {
@@ -27037,6 +27189,16 @@ $("app").onclick = e => {
   if (b.dataset.pdffull !== undefined) {
     PDF_STATE.fullscreenId = b.dataset.pdffull || null;
     render();
+    return;
+  }
+  if (b.dataset.lpdfnav !== undefined && LOCAL_PDF_RENDER.doc) {
+    LOCAL_PDF_RENDER.page = Math.max(1, Math.min(LOCAL_PDF_RENDER.doc.numPages, LOCAL_PDF_RENDER.page + Number(b.dataset.lpdfnav)));
+    renderLocalPdfCanvas(LOCAL_PDF_RENDER.url);
+    return;
+  }
+  if (b.dataset.lpdfzoom !== undefined && LOCAL_PDF_RENDER.doc) {
+    LOCAL_PDF_RENDER.scale = Math.max(0.6, Math.min(3.0, LOCAL_PDF_RENDER.scale + Number(b.dataset.lpdfzoom)));
+    renderLocalPdfCanvas(LOCAL_PDF_RENDER.url);
     return;
   }
   if (b.dataset.pdfdel !== undefined) {
