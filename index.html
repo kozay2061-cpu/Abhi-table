@@ -28116,7 +28116,7 @@ async function askAbhiAi(promptText) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ prompt: promptText, context })
-  }, 20000);
+  }, 45000);
 
   if (res.error) throw new Error(res.error);
   const result = {
@@ -28268,7 +28268,7 @@ async function handleAiAsk(button) {
     renderAiSources(result.sources, result.searchQueries);
   } catch (error) {
     if (localHits.length) {
-      output.innerText = "ℹ️ AI ဆာဗာ ချိတ်ဆက်မှု နှောင့်နှေးနေသဖြင့် အထက်ပါ အက်ပ်အတွင်း အဘိဓမ္မာဒေတာ အဖြေများကိုသာ ပြသထားပါသည်။";
+      output.innerText = "ℹ️ AI ဆာဗာ ချိတ်ဆက်မှု နှောင့်နှေးနေသဖြင့် အထက်ပါ အက်ပ်အတွင်း အဘိဓမ္မာဒေတာ အဖြေများကိုသာ ပြသထားပါသည်။ (" + (error?.message || "timeout") + ")";
     } else {
       output.innerText = "AI ချိတ်ဆက်မရပါ။ (" + (error?.message || "အမှားတစ်ခု ဖြစ်ပေါ်ခဲ့သည်") + ")\nအခြား အဘိဓမ္မာ စကားလုံးတိုများဖြင့် ထပ်မံရှာကြည့်ပါ။";
     }
