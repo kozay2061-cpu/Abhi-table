@@ -482,6 +482,26 @@ textarea.fm{min-height:120px;resize:vertical;line-height:1.7}
   vertical-align:middle;
 }
 
+
+.pdf-modal{
+  position:fixed;inset:0;z-index:9999;background:var(--bg);
+  display:flex;flex-direction:column;
+}
+.pdf-modal-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:10px 14px;background:var(--sf);border-bottom:1px solid var(--ln);box-shadow:var(--sh);
+}
+.pdf-modal-title{
+  font-weight:700;font-size:0.92rem;flex:1;min-width:160px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.pdf-frame{
+  width:100%;height:72vh;min-height:420px;border:1px solid var(--ln);border-radius:12px;background:#fff;
+}
+.pdf-modal .pdf-frame{
+  flex:1;height:auto;border:0;border-radius:0;
+}
+
 </style>
 </head>
 <body>
@@ -25316,6 +25336,626 @@ const MEDIA_LIST = [
   }
 ];
 
+
+// ================= PDF စာအုပ် ဒေတာနှင့် ဖတ်ရှုစနစ် =================
+const PDF_LIST = [
+  {
+    "id": "pdf1",
+    "catId": "chart",
+    "cat": "သြင်္ဂုဟ်ကိုးပိုင်း ဇယား",
+    "title": "ကျေးဇူးတော်ရှင် ပြည်တွင်းပြည်ပ အဘိဓမ္မ ဂန ္ထကာရက၊ ရန်ကုန်မြို့၊ ပြည်လမ်း မူလပဋ္ဌာန်းဆရာတော် အဂ္ဂမဟာပဏ္ဍိတ ဘဒ္ဒန္တ နာရဒ စတင် တီထွင် ရေးသားတော်မူသော ဓမ္မဗျူဟာ အဘိဓမ္မာ (ရိုးရိုး) သင်တန်း သြင်္ဂုဟ်ကိုးပိုင်း ဇယား",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-Abhidhamma-ThinJoKoePineZayar.pdf"
+  },
+  {
+    "id": "pdf2",
+    "catId": "chart",
+    "cat": "သြင်္ဂုဟ်ကိုးပိုင်း ဇယား",
+    "title": "အဘိဓမ္မာ သဂြုႋဟ် ကိုးပိုင်း သရုပ်ခွဲနည်းဇယား (ဆိုရိုး)",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/Abhidhamma-ThinJoKoePineThaYokeKhwelZaYarNyee.pdf"
+  },
+  {
+    "id": "pdf3",
+    "catId": "l1",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) ပထမဆင့်",
+    "title": "ဓမ္မဗျူဟာ အဘိဓမ္မာ (ရိုးရိုး) ပထမဆင့် (မှတ်စု) ပထမအကြိမ် (စိတ်ပိုင်း၊ စေတသိက်ပိုင်း၊ပကိဏ်းပိုင်း)",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DhammaByuhar-Abhidhamma-1stLevel-Notes.pdf"
+  },
+  {
+    "id": "pdf4",
+    "catId": "l1",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) ပထမဆင့်",
+    "title": "ဓမ္မဗျူဟာ အဘိဓမ္မာ (ရိုးရိုး) ပထမဆင့် (မှတ်စု) ဒုတိယအကြိမ် (စိတ်ပိုင်း၊ စေတသိက်ပိုင်း၊ ပကိဏ်းပိုင်း)",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-AbhidhaLevel1Note.pdf"
+  },
+  {
+    "id": "pdf5",
+    "catId": "l1",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) ပထမဆင့်",
+    "title": "ဓမ္မဗျူဟာ အဘိဓမ္မာ (ရိုးရိုး) ပထမဆင့် (စိတ်ပိုင်း၊ စေတသိက်ပိုင်း၊ ပကိဏ်းပိုင်း) မေးခွန်းဟောင်းနှင့် စံပြ အဖြေများ ၁၉၇၆-ခုနှစ်မှ ၂၀၀၉ခုနှစ်အထိ (ပထမအကြိမ်)",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DhamaByuHar-Abidhama-Level1-old-questions.pdf"
+  },
+  {
+    "id": "pdf6",
+    "catId": "l1",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) ပထမဆင့်",
+    "title": "ဓမ္မဗျူဟာ အဘိဓမ္မာ (ရိုးရိုး) ပထမဆင့် (စိတ်ပိုင်း၊ စေတသိက်ပိုင်း၊ ပကိဏ်းပိုင်း) မေးခွန်းဟောင်းနှင့် စံပြ အဖြေများ ၁၉၇၂-ခုနှစ်မှ ၂၀၁၁ ခုနှစ်အထိ (ဒုတိယအကြိမ်)",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DhamaByuHar-Abidhama-Level1-old-question-1972to2011.pdf"
+  },
+  {
+    "id": "pdf7",
+    "catId": "l1",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) ပထမဆင့်",
+    "title": "ဓမ္မဗျူဟာ အဘိဓမ္မာ (ရိုးရိုး) ပထမဆင့် (စိတ်ပိုင်း၊ စေတသိက်ပိုင်း၊ ပကိဏ်းပိုင်း) မေးခွန်းဟောင်းနှင့် စံပြအဖြေများ ၁၉၇၂ ခုနှစ်မှ ၂၀၁၆ ခုနှစ်အထိ (တတိယအကြိမ်)",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-AbhidhaLevel1ExamQandA-Till2016.pdf"
+  },
+  {
+    "id": "pdf8",
+    "catId": "l1",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) ပထမဆင့်",
+    "title": "ဓမ္မဗျူဟာ အဘိဓမ္မာ (ရိုးရိုး) ပထမဆင့် (စိတ်ပိုင်း၊ စေတသိက်ပိုင်း၊ ပကိဏ်းပိုင်း) ေမးခွန်းဟောင်းနှင့် စံပြအဖြေများ ၁၉၇၂ ခုနှစ်မှ ၂၀၁၈ ခုနှစ်အထိ)",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-Abhidhamma-Level1-QnA-2018.pdf"
+  },
+  {
+    "id": "pdf9",
+    "catId": "l2",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) ဒုတိယဆင့်",
+    "title": "ဓမ္မဗျူဟာ အဘိဓမ္မာ(ရိုးရိုး)ဒုတိယဆင့် မှတ်စု(ဝီထိပိုင်း၊ ဝီထိမုတ်ပိုင်း၊ရုပ်ပိုင်း)",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DhammaByuhar-AbhidhammaYoYo-2ndLevel-Notes.pdf"
+  },
+  {
+    "id": "pdf10",
+    "catId": "l2",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) ဒုတိယဆင့်",
+    "title": "ဓမ္မဗျူဟာ အဘိဓမ္မာ (ရိုးရိုး) ဒုတိယဆင့် မှတ်စု (ဝီထိပိုင်း၊ဝီထိမုတ်ပိုင်း၊ရုပ်ပိုင်း) ဒုတိယအကြိမ်",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DhammaByuhar-Abhidhamma-2ndLevel-Notes-V2.pdf"
+  },
+  {
+    "id": "pdf11",
+    "catId": "l2",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) ဒုတိယဆင့်",
+    "title": "ဓမ္မဗျူဟာ အဘိဓမ္မာ (ရိုးရိုး) ဒုတိယဆင့် (ဝီထိပိုင်း၊ ဝီထိမုတ်ပိုင်း၊ ရုပ်ပိုင်း) မေးခွန်းဟောင်းနှင့် စံပြ အဖြေများ ၁၉၇၆-ခုနှစ်မှ ၂၀၀၉ခုနှစ်အထိ",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DhamaByuHar-Abidhama-Level2-old-questions.pdf"
+  },
+  {
+    "id": "pdf12",
+    "catId": "l2",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) ဒုတိယဆင့်",
+    "title": "ဓမ္မဗျူဟာ အဘိဓမ္မာ (ရိုးရိုး) ဒုတိယဆင့် (ဝီထိပိုင်း၊ ဝီထိမုတ်ပိုင်း၊ ရုပ်ပိုင်း) မေးခွန်းဟောင်းနှင့် စံပြ အဖြေများ ၁၉၇၆-ခုနှစ်မှ ၂၀၁၁ ခုနှစ်အထိ",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DhamaByuHar-Abidhama-Level2-old-question-1976to2010.pdf"
+  },
+  {
+    "id": "pdf13",
+    "catId": "l2",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) ဒုတိယဆင့်",
+    "title": "ဓမ္မဗျူဟာ အဘိဓမ္မာ (ရိုးရိုး) ဒုတိယဆင့် (ဝီထိပိုင်း၊ ဝီထိမုတ်ပိုင်း၊ ရုပ်ပိုင်း) မေးခွန်းဟောင်းနှင့် စံပြ အဖြေများ ၁၉၇၆-ခုနှစ်မှ ၂၀၁၈ ခုနှစ်အထိ",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-Abhidhamma-Level2-QnA-2018.pdf"
+  },
+  {
+    "id": "pdf14",
+    "catId": "l3",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) တတိယဆင့်",
+    "title": "ဓမ္မဗျူဟာ အဘိဓမ္မာ (ရိုးရိုး) တတိယဆင့် မှတ်စု။ (သမုစ္စည်းပိုင်း၊ ပစ္စည်းပိုင်း၊ ကမ္မဋ္ဌာန်းပိုင်း)",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DhammaByuhar-AhChayKhanAhBiDhammaThinTan-3rdLevel-Notes.pdf"
+  },
+  {
+    "id": "pdf15",
+    "catId": "l3",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) တတိယဆင့်",
+    "title": "DawKhinHlaTin-Abhidhamma-Level3-Note",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-Abhidhamma-Level3-Note.pdf"
+  },
+  {
+    "id": "pdf16",
+    "catId": "l3",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) တတိယဆင့်",
+    "title": "ဓမ္မဗျူဟာ အဘိဓမ္မာ (ရိုးရိုး) တတိယဆင့် မှတ်စု။ (သမုစ္စည်းပိုင်း၊ ပစ္စည်းပိုင်း၊ ကမ္မဋ္ဌာန်းပိုင်း)",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-Abhidhamma-Level3-Note-v2.pdf"
+  },
+  {
+    "id": "pdf17",
+    "catId": "l3",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) တတိယဆင့်",
+    "title": "ဓမ္မဗျူဟာ အဘိဓမ္မာ (ရိုးရိုး) တတိယဆင့် (သမုစ္စည်းပိုင်း၊ ပစ္စည်းပိုင်း၊ ကမ္မဋ္ဌာန်းပိုင်း) မေးခွန်းဟောင်းနှင့် စံပြ အဖြေများ ၁၉၇၆-ခုနှစ်မှ ၂၀၀၉ခုနှစ်အထိ",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DhamaByuHar-Abidhama-Level3-old-questions.pdf"
+  },
+  {
+    "id": "pdf18",
+    "catId": "l3",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) တတိယဆင့်",
+    "title": "ဓမ္မဗျူဟာ အဘိဓမ္မာ (ရိုးရိုး) တတိယဆင့် (သမုစ္စည်းပိုင်း၊ ပစ္စည်းပိုင်း၊ ကမ္မဋ္ဌာန်းပိုင်း) မေးခွန်းဟောင်းနှင့် စံပြ အဖြေများ ၁၉၇၇-ခုနှစ်မှ ၂၀၁၁ ခုနှစ်အထိ",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DhamaByuHar-Abidhama-Level3-old-question-1977to2010.pdf"
+  },
+  {
+    "id": "pdf19",
+    "catId": "l3",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) တတိယဆင့်",
+    "title": "ဓမ္မဗျူဟာ အဘိဓမ္မာ (ရိုးရိုး) တတိယဆင့် (သမုစ္စည်းပိုင်း၊ ပစ္စည်းပိုင်း၊ ကမ္မဋ္ဌာန်းပိုင်း) မေးခွန်းဟောင်းနှင့် စံပြ အဖြေများ ၁၉၇၇-ခုနှစ်မှ ၂၀၁၈ ခုနှစ်အထိ",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-Abhidhamma-Level3-QnA-2018.pdf"
+  },
+  {
+    "id": "pdf20",
+    "catId": "visuddhi",
+    "cat": "ဝိသုဒ္ဓိမဂ်",
+    "title": "ဝိသုဒ္ဓိမဂ် ပထမဆင့် မှတ်စု",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-WiThoatDiMagNoteLevel1.pdf"
+  },
+  {
+    "id": "pdf21",
+    "catId": "visuddhi",
+    "cat": "ဝိသုဒ္ဓိမဂ်",
+    "title": "ဝိသုဒ္ဓိမဂ် ဒုတိယဆင့် မှတ်စု",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-WiThoatDiMagNoteLevel2.pdf"
+  },
+  {
+    "id": "pdf22",
+    "catId": "visuddhi",
+    "cat": "ဝိသုဒ္ဓိမဂ်",
+    "title": "ဝိသုဒ္ဓိမဂ် တတိယဆင့် မှတ်စု",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-WiThoatDiMagNoteLevel3.pdf"
+  },
+  {
+    "id": "pdf23",
+    "catId": "visuddhi",
+    "cat": "ဝိသုဒ္ဓိမဂ်",
+    "title": "ဓမ္မဗျူဟာ ဝိသုဒ္ဓိမဂ် ပထမဆင့် (မေးခွန်းဟောင်းနှင့်အဖြေများ) ၁၉၈၃ ခုနှစ် မှ ၂၀၁၆ ခုနှစ်အထိ",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-WiThoatDiMat-Level-1-QandA.pdf"
+  },
+  {
+    "id": "pdf24",
+    "catId": "visuddhi",
+    "cat": "ဝိသုဒ္ဓိမဂ်",
+    "title": "ဓမ္မဗျူဟာ ဝိသုဒ္ဓိမဂ် ဒုတိယဆင့် (မေးခွန်းဟောင်းနှင့်အဖြေများ) ၁၉၈၃ ခုနှစ် မှ ၂၀၁၅ ခုနှစ်အထိ",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-WiThoatDiMat-Level-2-QandA.pdf"
+  },
+  {
+    "id": "pdf25",
+    "catId": "visuddhi",
+    "cat": "ဝိသုဒ္ဓိမဂ်",
+    "title": "ဓမ္မဗျူဟာ ဝိသုဒ္ဓိမဂ် တတိယဆင့် (မေးခွန်းဟောင်းနှင့်အဖြေများ) ၁၉၈၃ ခုနှစ် မှ ၂၀၁၅ ခုနှစ်အထိ",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-WiThoatDiMat-Level-3-QandA.pdf"
+  },
+  {
+    "id": "pdf26",
+    "catId": "visuddhi",
+    "cat": "ဝိသုဒ္ဓိမဂ်",
+    "title": "ဓမ္မဗျူဟာ ဝိသုဒ္ဓိမဂ် ဒုတိယဆင့် (မေးခွန်းဟောင်းနှင့်အဖြေများ) ၁၉၈၃ ခုနှစ် မှ ၂၀၁၇ ခုနှစ်အထိ",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-WiThoatDiMat-L2-QnA-1983-2017.pdf"
+  },
+  {
+    "id": "pdf27",
+    "catId": "tika",
+    "cat": "ဂုဏ်ထူးဆောင် (ဋီကာကျော်)",
+    "title": "အဘိဓမ္မာ ဂုဏ်ထူးဆောင် (ဋီကာကျော်) ပထမဆင့် (စိတ်၊ စေတသိက်၊ ပကိဏ်း)",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-AbhidhammaGoneHtooSaung-Level1.pdf"
+  },
+  {
+    "id": "pdf28",
+    "catId": "tika",
+    "cat": "ဂုဏ်ထူးဆောင် (ဋီကာကျော်)",
+    "title": "အဘိဓမ္မာ ဂုဏ်ထူးဆောင် (ဋီကာကျော်) ဒုတိယဆင့် (ဝီထိ၊ ဝီထိမုတ်၊ ရုပ်)",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-AbhidhammaGoneHtooSaung-Level2.pdf"
+  },
+  {
+    "id": "pdf29",
+    "catId": "tika",
+    "cat": "ဂုဏ်ထူးဆောင် (ဋီကာကျော်)",
+    "title": "အဘိဓမ္မာ ဂုဏ်ထူးဆောင် (ဋီကာကျော်) တတိယဆင့် (သမုစ္စည်း၊ ပစ္စည်း၊ ကမ္မဋ္ဌာန်း)",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-AbhidhammaGoneHtooSaung-Level3.pdf"
+  },
+  {
+    "id": "pdf30",
+    "catId": "tika",
+    "cat": "ဂုဏ်ထူးဆောင် (ဋီကာကျော်)",
+    "title": "အရှင်မုနိန္ဒာဘိဝံသ၏ ဋီကာကျော်ရှင်းတမ်း(ပထမတွဲ)",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DhammaByuharDawKhinHlaTin-AshinMunanedar-TikarShinTan.pdf"
+  },
+  {
+    "id": "pdf31",
+    "catId": "tika",
+    "cat": "ဂုဏ်ထူးဆောင် (ဋီကာကျော်)",
+    "title": "အဘိဓမ္မာ ဂုဏ်ထူးဆောင် (ဋီကာကျော်) ပထမဆင့် (မေးခွန်းဟောင်းနှင့်အဖြေများ) ၁၉၈၉ ခုနှစ် မှ ၂၀၁၇ ခုနှစ်အထိ",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DhammaByuharDawKhinHlaTin-TiKa-L1-QnA-1989-2017.pdf"
+  },
+  {
+    "id": "pdf32",
+    "catId": "tika",
+    "cat": "ဂုဏ်ထူးဆောင် (ဋီကာကျော်)",
+    "title": "အဘိဓမ္မာ ဂုဏ်ထူးဆောင် (ဋီကာကျော်)ဒုတိယဆင့် (မေးခွန်းဟောင်းနှင့်အဖြေများ) ၁၉၈၉ ခုနှစ် မှ ၂၀၁၈ ခုနှစ်အထိ",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-Abhidhamma-Tika-Level2-QnA-2018.pdf"
+  },
+  {
+    "id": "pdf33",
+    "catId": "tika",
+    "cat": "ဂုဏ်ထူးဆောင် (ဋီကာကျော်)",
+    "title": "အဘိဓမ္မာ ဂုဏ်ထူးဆင့် (ဋီကာကျော်)တတိယဆင့့််(မေးခွန်းဟောင်းနှင့်အဖြေများ) ၁၉၈၉ ခုနှစ် မှ ၂၀၁၆ ခုနှစ်အထိ",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DhammaByuharDawKhinHlaTin-TiKa-L3-QnA-1989-2016.pdf"
+  },
+  {
+    "id": "pdf34",
+    "catId": "special",
+    "cat": "သုတ္တန် / အထူးသင်တန်း",
+    "title": "မရဏာသန္နဝီထိသင်တန်းမှတ်စု",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DhammaByuharDawKhinHlaTin-Vithi-Marana.pdf"
+  },
+  {
+    "id": "pdf35",
+    "catId": "special",
+    "cat": "သုတ္တန် / အထူးသင်တန်း",
+    "title": "အခြေခံပဋ္ဌာန်းသင်တန်းမှတ်စု",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-BasicPahtanClassNote.pdf"
+  },
+  {
+    "id": "pdf36",
+    "catId": "special",
+    "cat": "သုတ္တန် / အထူးသင်တန်း",
+    "title": "မဟာသတိပဋ္ဌာနသုတ် (အနှစ်ချုပ်) သင်တန်းပို့ချချက်",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-MahaThatiPaHtarNaThotSummary.pdf"
+  },
+  {
+    "id": "pdf37",
+    "catId": "special",
+    "cat": "သုတ္တန် / အထူးသင်တန်း",
+    "title": "အခြေခံဗုဒ္ဓဘာသာယဉ်ကျေးမှုသင်တန်း ယဉ်ကျေးမှုကျင့်ဝတ်ဘာသာ",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-YinKyayMuKyintWutSubject.pdf"
+  },
+  {
+    "id": "pdf38",
+    "catId": "special",
+    "cat": "သုတ္တန် / အထူးသင်တန်း",
+    "title": "အခြေခံပရိတ်တော် ကျင့်စဉ်သင်တန်း ပရိတ်ကြီး (၁၁) သုတ်",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-Payatekyi11.pdf"
+  },
+  {
+    "id": "pdf39",
+    "catId": "special",
+    "cat": "သုတ္တန် / အထူးသင်တန်း",
+    "title": "မေတ္တာသုတ်ေတာ်",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-MyettSutta.pdf"
+  },
+  {
+    "id": "pdf40",
+    "catId": "special",
+    "cat": "သုတ္တန် / အထူးသင်တန်း",
+    "title": "ရတနသုတ်ေတာ",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-RatanaSutta.pdf"
+  },
+  {
+    "id": "pdf41",
+    "catId": "special",
+    "cat": "သုတ္တန် / အထူးသင်တန်း",
+    "title": "အနတ္တလက္ခဏသုတ်",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-AHNatTaLatKhaNaSuta.pdf"
+  },
+  {
+    "id": "pdf42",
+    "catId": "special",
+    "cat": "သုတ္တန် / အထူးသင်တန်း",
+    "title": "ဂရုဓမ္မအခါတော်နေ့သီလကျင့်စဉ် သင်တန်း",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-GaYuDhammaTheLa.pdf"
+  },
+  {
+    "id": "pdf43",
+    "catId": "special",
+    "cat": "သုတ္တန် / အထူးသင်တန်း",
+    "title": "မေတ္တသုတ် ပရိတ်တော်ကျင့်စဉ်သင်တန်း",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-Myitta%20Suta.pdf"
+  },
+  {
+    "id": "pdf44",
+    "catId": "special",
+    "cat": "သုတ္တန် / အထူးသင်တန်း",
+    "title": "ပါရမီပုံရိပ် အမှတ်တံဆိပ် သင်တန်း",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-ParRaMeePoneYate.pdf"
+  },
+  {
+    "id": "pdf45",
+    "catId": "special",
+    "cat": "သုတ္တန် / အထူးသင်တန်း",
+    "title": "မဟာသရဏဂုံတော်ကြီး (ပါဠိတော် + မြန်မာပြန်)",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-MaHaThaRaNaGoneTawKyi.pdf"
+  },
+  {
+    "id": "pdf46",
+    "catId": "special",
+    "cat": "သုတ္တန် / အထူးသင်တန်း",
+    "title": "ဓမ္မစက္ကပဝတ္တနသုတ်တော် (ဓမ္မစကြာသင်တန်း)",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DawKhinHlaTin-DhammaCekkaSuta.pdf"
+  },
+  {
+    "id": "pdf47",
+    "catId": "special",
+    "cat": "သုတ္တန် / အထူးသင်တန်း",
+    "title": "လူဝတ်ကြောင်တို့အတွက် ပါဠိသိက္ခာ",
+    "speaker": "သာမဏေကျော်ဆရာတော် ဦးဓမ္မိကာလင်္ကာရာဘိဝံသ",
+    "url": "https://dhammadownload.com/File-Library/TharmanayKyawSayadaw-U-Dhammika-Linkara-Bhivamsa/TharmanayKyawSayadaw-U-Dhammika-Linkara-Bhivamsa-LuWutKaungAhTawt-ParliThaikhar.pdf"
+  },
+  {
+    "id": "pdf48",
+    "catId": "special",
+    "cat": "သုတ္တန် / အထူးသင်တန်း",
+    "title": "ပဋ္ဌာန်း ပဥှာဝါရ ကုသလတ္တိက ပစ္စယာနုလောမ(ဝိဘင်္ဂဝါရ) ပါဠိတော် နှင့် လိုရင်းအဓိပ္ပါယ် (မြန်မာပြန်)",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DhammaByuharDawKhinHlaTin-PahtanPyinSarWarYa.pdf"
+  },
+  {
+    "id": "pdf49",
+    "catId": "special",
+    "cat": "သုတ္တန် / အထူးသင်တန်း",
+    "title": "ပါဠိဖတ်နည်း မှတ်စုအကျဉ်း",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DhammaByuharDawKhinHlaTin-PaliPhatNee.pdf"
+  },
+  {
+    "id": "pdf50",
+    "catId": "special",
+    "cat": "သုတ္တန် / အထူးသင်တန်း",
+    "title": "အခြေခံဗုဒ္ဓဘာသာယဉ်ကျေးမှုသင်တန်း ယဉ်ကျေးမှုကျင့်ဝတ်ဘာသာ",
+    "speaker": "ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်",
+    "url": "https://dhammadownload.com/File-Library/DawKhinHlaTin/DhammaByuharDawKhinHlaTin-YinKyayMuKyintWutBarThar.pdf"
+  },
+  {
+    "id": "pdf51",
+    "catId": "silananda",
+    "cat": "ဒေါက်တာအရှင်သီလာနန္ဒာ",
+    "title": "အဘိဓမ္မာသင်တန်းပို့ချချက်များ (ပထမတွဲ)",
+    "speaker": "ဒေါက်တာအရှင်သီလာနန္ဒာဘိဝံသ",
+    "url": "https://dhammadownload.com/File-Library/Dr-Silananda-Bhivamsa/Dr-Silananda-Bhivamsa-AbhiDHamma-ThinTen-Vol-1.pdf"
+  },
+  {
+    "id": "pdf52",
+    "catId": "silananda",
+    "cat": "ဒေါက်တာအရှင်သီလာနန္ဒာ",
+    "title": "အဘိဓမ္မာသင်တန်းပို့ချချက်များ (ဒုတိယတွဲ)",
+    "speaker": "ဒေါက်တာအရှင်သီလာနန္ဒာဘိဝံသ",
+    "url": "https://dhammadownload.com/File-Library/Dr-Silananda-Bhivamsa/Dr-Silananda-Bhivamsa-AbhiDHamma-ThinTen-Vol-2.pdf"
+  },
+  {
+    "id": "pdf53",
+    "catId": "silananda",
+    "cat": "ဒေါက်တာအရှင်သီလာနန္ဒာ",
+    "title": "အဘိဓမ္မာသင်တန်းပို့ချချက်များ (တတိယတွဲ)",
+    "speaker": "ဒေါက်တာအရှင်သီလာနန္ဒာဘိဝံသ",
+    "url": "https://dhammadownload.com/File-Library/Dr-Silananda-Bhivamsa/Dr-Silananda-Bhivamsa-AbhiDHamma-ThinTen-Vol-3.pdf"
+  },
+  {
+    "id": "pdf54",
+    "catId": "silananda",
+    "cat": "ဒေါက်တာအရှင်သီလာနန္ဒာ",
+    "title": "အဘိဓမ္မာသင်တန်းပို့ချချက်များ (စတုတ္ထတွဲ)",
+    "speaker": "ဒေါက်တာအရှင်သီလာနန္ဒာဘိဝံသ",
+    "url": "https://dhammadownload.com/File-Library/Dr-Silananda-Bhivamsa/Dr-Silananda-Bhivamsa-AbhiDHamma-ThinTen-Vol-4.pdf"
+  },
+  {
+    "id": "pdf55",
+    "catId": "silananda",
+    "cat": "ဒေါက်တာအရှင်သီလာနန္ဒာ",
+    "title": "အဘိဓမ္မာသင်တန်းပို့ချချက်များ (ပဉ္စမတွဲ)",
+    "speaker": "ဒေါက်တာအရှင်သီလာနန္ဒာဘိဝံသ",
+    "url": "https://dhammadownload.com/File-Library/Dr-Silananda-Bhivamsa/Dr-Silananda-Bhivamsa-AbhiDHamma-ThinTen-Vol-5.pdf"
+  },
+  {
+    "id": "pdf56",
+    "catId": "silananda",
+    "cat": "ဒေါက်တာအရှင်သီလာနန္ဒာ",
+    "title": "တရားဦး",
+    "speaker": "ဒေါက်တာအရှင်သီလာနန္ဒာဘိဝံသ",
+    "url": "https://dhammadownload.com/File-Library/Dr-Silananda-Bhivamsa/Dr-Silananda-Bhivamsa-TayarOo.pdf"
+  }
+];
+
+let PDF_STATE = {
+  cat: "all",
+  q: "",
+  activeId: null,
+  mode: "gview", // "gview" or "direct"
+  fullscreenId: null,
+  showAddForm: false,
+  addErr: "",
+  delConfirmId: null,
+  localItems: [],
+  customItems: []
+};
+
+try {
+  const savedPdfs = localStorage.getItem("abhi_custom_pdfs");
+  if (savedPdfs) {
+    const parsed = JSON.parse(savedPdfs);
+    if (Array.isArray(parsed)) PDF_STATE.customItems = parsed;
+  }
+} catch (_) {}
+
+function saveCustomPdfs() {
+  try {
+    localStorage.setItem("abhi_custom_pdfs", JSON.stringify(PDF_STATE.customItems));
+  } catch (_) {}
+}
+
+function getAllPdfItems() {
+  return [...PDF_STATE.localItems, ...PDF_STATE.customItems, ...PDF_LIST];
+}
+
+function getPdfViewerUrl(url, mode) {
+  if (/^blob:/i.test(url)) return url;
+  if (mode === "gview") {
+    return "https://docs.google.com/gview?embedded=true&url=" + encodeURIComponent(url);
+  }
+  return url;
+}
+
+function renderPdfViewerBox(it, isModal) {
+  const isBlob = /^blob:/i.test(it.url);
+  const effectiveMode = isBlob ? "direct" : PDF_STATE.mode;
+  const frameSrc = getPdfViewerUrl(it.url, effectiveMode);
+  const modeBtns = isBlob ? "" : (
+    `<button type="button" class="chip ${effectiveMode === "gview" ? "on" : ""}" data-pdfmode="gview">📄 Google Viewer</button>` +
+    `<button type="button" class="chip ${effectiveMode === "direct" ? "on" : ""}" data-pdfmode="direct">🌐 တိုက်ရိုက်</button>`
+  );
+  const fullBtn = isModal
+    ? `<button type="button" class="chip on" data-pdffull="">✕ ပိတ်မည်</button>`
+    : `<button type="button" class="chip" data-pdffull="${escMedia(it.id)}">⛶ မျက်နှာပြင်အပြည့်</button>`;
+  const extBtn = !isBlob
+    ? `<a class="chip" href="${escMedia(it.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">🔗 Tab အသစ်</a>`
+    : `<a class="chip" href="${escMedia(it.url)}" download="${escMedia(it.title)}.pdf" style="text-decoration:none">⬇ Download</a>`;
+
+  if (isModal) {
+    return `<div class="pdf-modal" id="pdfModalOverlay">` +
+      `<div class="pdf-modal-bar">` +
+        `<div class="pdf-modal-title">📕 ${escMedia(it.title)}</div>` +
+        `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">` +
+          modeBtns + extBtn + fullBtn +
+        `</div>` +
+      `</div>` +
+      `<iframe class="pdf-frame" src="${escMedia(frameSrc)}" title="${escMedia(it.title)}"></iframe>` +
+    `</div>`;
+  }
+
+  return `<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)">` +
+    `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px">` +
+      modeBtns + fullBtn + extBtn +
+    `</div>` +
+    `<iframe class="pdf-frame" src="${escMedia(frameSrc)}" title="${escMedia(it.title)}"></iframe>` +
+    `<div style="margin-top:6px;font-size:0.82rem;color:var(--mu);line-height:1.5">💡 စာမျက်နှာမပေါ်ပါက “Google Viewer” သို့မဟုတ် “တိုက်ရိုက်” ခလုတ်ကို ပြောင်းနှိပ်ပါ (သို့မဟုတ် “🔗 Tab အသစ်” ဖြင့် ဖွင့်ဖတ်နိုင်ပါသည်)။</div>` +
+  `</div>`;
+}
+
+function renderPdfListHtml() {
+  const all = getAllPdfItems();
+  const q = (PDF_STATE.q || "").trim().toLowerCase();
+  const list = all.filter(it => {
+    if (PDF_STATE.cat !== "all" && it.catId !== PDF_STATE.cat) return false;
+    if (q && !(`${it.title} ${it.speaker || ""} ${it.cat || ""}`.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  if (!list.length) {
+    return `<div class="box"><div class="sub">ကိုက်ညီသော PDF စာအုပ် မတွေ့ပါ။</div></div>`;
+  }
+  return list.map(it => {
+    const isAct = PDF_STATE.activeId === it.id;
+    const isCustom = it.catId === "custom";
+    const isBlob = /^blob:/i.test(it.url);
+    const extLink = !isBlob
+      ? `<a class="chip" href="${escMedia(it.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;white-space:nowrap">🔗 လင့်ဖွင့်</a>`
+      : "";
+    const delBtn = isCustom
+      ? `<button type="button" class="chip ${PDF_STATE.delConfirmId === it.id ? "on" : ""}" data-pdfdel="${escMedia(it.id)}" style="white-space:nowrap">${PDF_STATE.delConfirmId === it.id ? "✓ ဖျက်ရန်သေချာ" : "🗑️"}</button>`
+      : "";
+    const inlineReader = isAct ? renderPdfViewerBox(it, false) : "";
+    return `<div class="box" style="border-color:${isAct ? "var(--ac)" : "var(--ln)"};border-width:${isAct ? "1.5px" : "1px"};margin-bottom:10px">` +
+      `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">` +
+        `<div style="flex:1;min-width:200px">` +
+          `<div style="font-size:0.82rem;opacity:0.78;margin-bottom:4px">📕 PDF စာအုပ် · ${escMedia(it.cat)}</div>` +
+          `<div style="font-weight:700;font-size:1rem;margin-bottom:4px;line-height:1.6">${escMedia(it.title)}</div>` +
+          (it.speaker ? `<div style="font-size:0.86rem;opacity:0.85;margin-bottom:4px">ရေးသား/ပို့ချသူ — ${escMedia(it.speaker)}</div>` : "") +
+        `</div>` +
+        `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">` +
+          `<button type="button" class="chip ${isAct ? "on" : ""}" data-pdfopen="${escMedia(it.id)}" style="white-space:nowrap">${isAct ? "▼ ပိတ်မည်" : "📖 ဖတ်မည်"}</button>` +
+          extLink + delBtn +
+        `</div>` +
+      `</div>` +
+      inlineReader +
+    `</div>`;
+  }).join("");
+}
+
+function pdfHome() {
+  const all = getAllPdfItems();
+  const cats = [
+    ["all", "အားလုံး", all.length],
+    ["chart", "သြင်္ဂုဟ်ဇယား", all.filter(x => x.catId === "chart").length],
+    ["l1", "ပထမဆင့်", all.filter(x => x.catId === "l1").length],
+    ["l2", "ဒုတိယဆင့်", all.filter(x => x.catId === "l2").length],
+    ["l3", "တတိယဆင့်", all.filter(x => x.catId === "l3").length],
+    ["visuddhi", "ဝိသုဒ္ဓိမဂ်", all.filter(x => x.catId === "visuddhi").length],
+    ["tika", "ဋီကာကျော်", all.filter(x => x.catId === "tika").length],
+    ["special", "သုတ္တန် / အထူးသင်တန်း", all.filter(x => x.catId === "special").length],
+    ["silananda", "ဒေါက်တာအရှင်သီလာနန္ဒာ", all.filter(x => x.catId === "silananda").length]
+  ];
+  const customCount = all.filter(x => x.catId === "custom").length;
+  if (customCount > 0) cats.push(["custom", "ကိုယ်ပိုင်လင့်", customCount]);
+  const localCount = all.filter(x => x.catId === "local").length;
+  if (localCount > 0) cats.push(["local", "စက်ထဲမှဖိုင်", localCount]);
+
+  let addFormHtml = "";
+  if (PDF_STATE.showAddForm) {
+    addFormHtml = `<div style="margin-top:10px;padding:12px;border-radius:12px;background:var(--tint);border:1px solid var(--ln)">` +
+      `<div style="font-weight:700;font-size:0.9rem;margin-bottom:8px">➕ PDF လင့်အသစ် ထည့်သွင်းရန်</div>` +
+      `<input id="pdfNewTitle" type="text" placeholder="စာအုပ်ခေါင်းစဉ် (ဥပမာ - အဘိဓမ္မာမှတ်စု)" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:6px">` +
+      `<input id="pdfNewUrl" type="url" placeholder="PDF လင့် (https://.../file.pdf)" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:8px">` +
+      (PDF_STATE.addErr ? `<div style="color:#c0392b;font-size:0.84rem;margin-bottom:6px">${escMedia(PDF_STATE.addErr)}</div>` : "") +
+      `<div style="display:flex;gap:6px;flex-wrap:wrap">` +
+        `<button type="button" class="chip on" id="pdfSaveNewBtn">✓ သိမ်းမည်</button>` +
+        `<button type="button" class="chip" id="pdfToggleAddBtn">ပယ်ဖျက်မည်</button>` +
+      `</div>` +
+    `</div>`;
+  }
+
+  const modalItem = PDF_STATE.fullscreenId ? all.find(x => x.id === PDF_STATE.fullscreenId) : null;
+  const modalHtml = modalItem ? renderPdfViewerBox(modalItem, true) : "";
+
+  let h = `<div class="box subject-selector-box">` +
+    `<h3>အဘိဓမ္မာနှင့် ဓမ္မစာအုပ်များ (PDF)</h3>` +
+    `<div class="sub" style="margin-bottom:10px">ဓမ္မဗျူဟာ ဒေါ်ခင်လှတင်နှင့် ဒေါက်တာအရှင်သီလာနန္ဒာဘိဝံသတို့၏ မှတ်စုများ၊ အဘိဓမ္မာသင်တန်းပို့ချချက်များ၊ မေးခွန်းဟောင်းနှင့်အဖြေများ၊ ဝိသုဒ္ဓိမဂ်၊ ဋီကာကျော်နှင့် သုတ္တန် PDF စာအုပ် ${bm(PDF_LIST.length)} အုပ်ကို ဤနေရာမှ တိုက်ရိုက်ဖတ်ရှုနိုင်သလို ကိုယ်ပိုင် PDF လင့်နှင့် စက်ထဲမှ PDF များကိုလည်း ထည့်သွင်းဖတ်ရှုနိုင်ပါသည်</div>` +
+    `<div class="chips" style="margin-bottom:10px">` +
+      cats.map(([k, lbl, cnt]) => `<button type="button" class="chip ${PDF_STATE.cat === k ? "on" : ""}" data-pdfcat="${k}">${lbl}<i>${bm(cnt)}</i></button>`).join("") +
+    `</div>` +
+    `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">` +
+      `<input id="pdfSearch" type="text" value="${escMedia(PDF_STATE.q)}" placeholder="စာအုပ်ခေါင်းစဉ် ရှာရန်..." style="flex:1;min-width:180px;padding:9px 12px;border-radius:10px;border:1px solid var(--ln, #ccc);background:var(--bg, #fff);color:inherit;font-size:0.95rem">` +
+      `<button type="button" class="chip ${PDF_STATE.showAddForm ? "on" : ""}" id="pdfToggleAddBtn">➕ PDF လင့်ထည့်ရန်</button>` +
+      `<label class="chip" style="cursor:pointer;margin:0">📂 စက်ထဲမှ PDF ဖတ်ရန်<input id="localPdfInput" type="file" accept="application/pdf,.pdf" multiple style="display:none"></label>` +
+    `</div>` +
+    addFormHtml +
+  `</div>`;
+  h += `<div id="pdfList">${renderPdfListHtml()}</div>`;
+  h += modalHtml;
+  return h;
+}
+
 let MEDIA_STATE = { type: "all", course: "vid-2018-l1", sec: "all", q: "", activeId: null, localItems: [] };
 
 function escMedia(s) {
@@ -26162,6 +26802,7 @@ function render() {
       `<button data-t="exam" aria-pressed="${tab == "exam"}">မေးခွန်း</button>` +
       `<button data-t="past" aria-pressed="${tab == "past"}">မေးခွန်းဟောင်း</button>` +
       `<button data-t="media" aria-pressed="${tab == "media"}">အသံ/ဗီဒီယို</button>` +
+      `<button data-t="pdf" aria-pressed="${tab == "pdf"}">PDF စာအုပ်</button>` +
       `<button data-t="mine" aria-pressed="${tab == "mine"}">ကိုယ်ပိုင်</button>` +
       `</div>`;
 
@@ -26174,6 +26815,7 @@ function render() {
     else if (tab == "exam") h += examHome();
     else if (tab == "past") h += pastHome();
     else if (tab == "media") h += mediaHome();
+    else if (tab == "pdf") h += pdfHome();
     else if (tab == "vithi") h += vithiHome();
     else if (tab == "rupa") h += rupaHome();
     else if (tab == "tbl") h += tblHome();
@@ -26343,6 +26985,74 @@ $("app").onclick = e => {
   const b = e.target.closest("button");
   if (!b) return;
   if (b.id === "getAiBtn") { handleAiAsk(b); return; }
+  if (b.id === "pdfToggleAddBtn") {
+    PDF_STATE.showAddForm = !PDF_STATE.showAddForm;
+    PDF_STATE.addErr = "";
+    render();
+    return;
+  }
+  if (b.id === "pdfSaveNewBtn") {
+    const tEl = document.getElementById("pdfNewTitle");
+    const uEl = document.getElementById("pdfNewUrl");
+    const title = (tEl ? tEl.value : "").trim();
+    const url = (uEl ? uEl.value : "").trim();
+    if (!url || !/^https?:\/\//i.test(url)) {
+      PDF_STATE.addErr = "http:// သို့မဟုတ် https:// ဖြင့်စသော PDF လင့်မှန်ကန်စွာ ထည့်ပါ";
+      render();
+      return;
+    }
+    const id = "cpdf_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+    PDF_STATE.customItems.unshift({
+      id,
+      catId: "custom",
+      cat: "ကိုယ်ပိုင်လင့်",
+      title: title || url.split("/").pop().replace(/\.pdf$/i, "") || "PDF စာအုပ်",
+      speaker: "ကိုယ်ပိုင်ထည့်သွင်းချက်",
+      url
+    });
+    saveCustomPdfs();
+    PDF_STATE.showAddForm = false;
+    PDF_STATE.addErr = "";
+    PDF_STATE.activeId = id;
+    render();
+    return;
+  }
+  if (b.dataset.pdfcat !== undefined) { PDF_STATE.cat = b.dataset.pdfcat; render(); return; }
+  if (b.dataset.pdfopen !== undefined) {
+    PDF_STATE.activeId = (PDF_STATE.activeId === b.dataset.pdfopen) ? null : b.dataset.pdfopen;
+    const pl = document.getElementById("pdfList");
+    if (pl) pl.innerHTML = renderPdfListHtml();
+    else render();
+    return;
+  }
+  if (b.dataset.pdfmode !== undefined) {
+    PDF_STATE.mode = b.dataset.pdfmode;
+    if (PDF_STATE.fullscreenId) render();
+    else {
+      const pl = document.getElementById("pdfList");
+      if (pl) pl.innerHTML = renderPdfListHtml();
+    }
+    return;
+  }
+  if (b.dataset.pdffull !== undefined) {
+    PDF_STATE.fullscreenId = b.dataset.pdffull || null;
+    render();
+    return;
+  }
+  if (b.dataset.pdfdel !== undefined) {
+    if (PDF_STATE.delConfirmId === b.dataset.pdfdel) {
+      PDF_STATE.customItems = PDF_STATE.customItems.filter(x => x.id !== b.dataset.pdfdel);
+      if (PDF_STATE.activeId === b.dataset.pdfdel) PDF_STATE.activeId = null;
+      PDF_STATE.delConfirmId = null;
+      saveCustomPdfs();
+      render();
+    } else {
+      PDF_STATE.delConfirmId = b.dataset.pdfdel;
+      const pl = document.getElementById("pdfList");
+      if (pl) pl.innerHTML = renderPdfListHtml();
+    }
+    return;
+  }
   if (b.dataset.mtype !== undefined) { MEDIA_STATE.type = b.dataset.mtype; render(); return; }
   if (b.dataset.mcourse !== undefined) { MEDIA_STATE.course = b.dataset.mcourse; MEDIA_STATE.sec = "all"; render(); return; }
   if (b.dataset.msec !== undefined) { MEDIA_STATE.sec = b.dataset.msec; render(); return; }
@@ -26461,6 +27171,12 @@ $("app").onclick = e => {
 };
 
 $("app").oninput = e => {
+  if (e.target.id === "pdfSearch") {
+    PDF_STATE.q = e.target.value;
+    const pl = document.getElementById("pdfList");
+    if (pl) pl.innerHTML = renderPdfListHtml();
+    return;
+  }
   if (e.target.id === "mediaSearch") {
     MEDIA_STATE.q = e.target.value;
     const ml = document.getElementById("mediaList");
@@ -26481,6 +27197,23 @@ $("app").oninput = e => {
 
 $("app").onchange = async e => {
   const t = e.target;
+  if (t.id === "localPdfInput" && t.files && t.files.length) {
+    for (const f of t.files) {
+      const id = "lpdf_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+      PDF_STATE.localItems.unshift({
+        id,
+        catId: "local",
+        cat: "စက်ထဲမှဖိုင်",
+        title: f.name.replace(/\.pdf$/i, ""),
+        speaker: "Local Device",
+        url: URL.createObjectURL(f)
+      });
+      PDF_STATE.activeId = id;
+    }
+    t.value = "";
+    render();
+    return;
+  }
   if (t.id === "localMediaInput" && t.files && t.files.length) {
     for (const f of t.files) {
       const isVid = f.type.startsWith("video/") || /\.mp4$/i.test(f.name);
