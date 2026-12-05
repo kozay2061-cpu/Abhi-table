@@ -26082,6 +26082,34 @@ function pdfHome() {
   return h;
 }
 
+
+// ================= ဆက်သွယ်ရန် (Contact / Chat) =================
+function contactHome() {
+  const channels = [
+    { icon: "🎵", title: "TikTok (@merit_111)", desc: "TikTok Profile ဖွင့်ပြီး Message ပို့ရန်", btn: "💬 TikTok မှ စာပို့ရန်", href: "https://www.tiktok.com/@merit_111?_r=1&_t=ZS-9ByDTOcLezZ" },
+    { icon: "✈️", title: "Telegram (@uzee_111)", desc: "Telegram Chat Box ထဲ တိုက်ရိုက်ဝင်၍ စာပို့ရန်", btn: "💬 Telegram မှ စာပို့ရန်", href: "https://t.me/uzee_111" },
+    { icon: "📱", title: "Viber (09783436440)", desc: "Viber Chat ထဲ တိုက်ရိုက်ဝင်၍ စာပို့ရန်", btn: "💬 Viber မှ စာပို့ရန်", href: "viber://chat?number=%2B959783436440" },
+    { icon: "✉️", title: "Email (dhammatayar001@gmail.com)", desc: "Email အက်ပ်မှ တိုက်ရိုက်စာပို့ရန်", btn: "✉️ Email ပို့ရန်", href: "mailto:dhammatayar001@gmail.com" }
+  ];
+
+  const cardsHtml = channels.map(ch =>
+    `<div class="box" style="margin-bottom:10px">` +
+      `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">` +
+        `<div style="flex:1;min-width:190px">` +
+          `<div style="font-weight:700;font-size:1rem;margin-bottom:2px">${ch.icon} ${escMedia(ch.title)}</div>` +
+          `<div style="font-size:0.86rem;color:var(--mu);line-height:1.5">${escMedia(ch.desc)}</div>` +
+        `</div>` +
+        `<div><a class="chip on" href="${escMedia(ch.href)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;white-space:nowrap">${ch.btn}</a></div>` +
+      `</div>` +
+    `</div>`
+  ).join("");
+
+  return `<div class="no-mm-num"><div class="box subject-selector-box">` +
+    `<h3>ဆက်သွယ်ရန် (Message / Chat)</h3>` +
+    `<div class="sub">မေးမြန်းလိုသည်များနှင့် အကြံပြုလိုသည်များကို အောက်ပါ ချန်နယ်များမှ တိုက်ရိုက် ဆက်သွယ်စာပို့နိုင်ပါသည်</div>` +
+  `</div>` + cardsHtml + `</div>`;
+}
+
 let MEDIA_STATE = { type: "all", course: "vid-2018-l1", sec: "all", q: "", activeId: null, localItems: [] };
 
 function escMedia(s) {
@@ -26930,6 +26958,7 @@ function render() {
       `<button data-t="media" aria-pressed="${tab == "media"}">အသံ/ဗီဒီယို</button>` +
       `<button data-t="pdf" aria-pressed="${tab == "pdf"}">PDF စာအုပ်</button>` +
       `<button data-t="mine" aria-pressed="${tab == "mine"}">ကိုယ်ပိုင်</button>` +
+      `<button data-t="contact" aria-pressed="${tab == "contact"}">ဆက်သွယ်ရန်</button>` +
       `</div>`;
 
     // အောက်နားတွင် tab == "exp" ဖြစ်လျှင် ရှင်းလင်းချက် ပြရန် ထည့်ပါ
@@ -26937,6 +26966,7 @@ function render() {
     else if (tab == "ai") h += aiHome();
     else if (tab == "gl") h += glHome();
     else if (tab == "mine") h += mineHome();
+    else if (tab == "contact") h += contactHome();
     else if (tab == "study") h += studyHome();
     else if (tab == "exam") h += examHome();
     else if (tab == "past") h += pastHome();
