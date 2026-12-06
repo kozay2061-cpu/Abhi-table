@@ -32607,7 +32607,8 @@ let PDF_STATE = {
   confirmDlItem: null, // { id, title, url, action }
   downloadedIds: {},
   localItems: [],
-  customItems: []
+  customItems: [],
+  sharedItems: []
 };
 
 try {
@@ -32639,7 +32640,7 @@ function saveCustomPdfs() {
 }
 
 function getAllPdfItems() {
-  return [...PDF_STATE.localItems, ...PDF_STATE.customItems, ...PDF_LIST];
+  return [...PDF_STATE.localItems, ...PDF_STATE.sharedItems, ...PDF_STATE.customItems, ...PDF_LIST];
 }
 
 function getPdfViewerUrl(url, mode) {
@@ -32772,7 +32773,7 @@ function renderPdfListHtml() {
   }
   return list.map(it => {
     const isAct = PDF_STATE.activeId === it.id;
-    const isCustom = it.catId === "custom";
+    const isCustom = it.catId === "custom" || Boolean(it.shared);
     const isBlob = /^blob:/i.test(it.url);
     const extLink = !isBlob
       ? `<a class="chip" href="${escMedia(it.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;white-space:nowrap">🔗 လင့်ဖွင့်</a>`
@@ -32815,6 +32816,7 @@ function pdfHome() {
       `<input id="pdfNewSpeaker" type="text" value="${escMedia(defaultSp)}" placeholder="ဆရာ / ဆရာတော် အမည် (မထည့်ပါက ကိုယ်ပိုင်ထည့်သွင်းချက်)" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:6px">` +
       `<input id="pdfNewTitle" type="text" placeholder="စာအုပ်ခေါင်းစဉ် (ဥပမာ - အဘိဓမ္မာမှတ်စု)" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:6px">` +
       `<input id="pdfNewUrl" type="url" placeholder="PDF လင့် (https://.../file.pdf)" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:8px">` +
+      `<label style="display:flex;align-items:center;gap:6px;font-size:0.86rem;margin-bottom:8px;cursor:pointer"><input id="pdfShareAll" type="checkbox" checked> အားလုံးမြင်ရအောင် မျှဝေမည် (Cloudflare KV)</label>` +
       (PDF_STATE.addErr ? `<div style="color:#c0392b;font-size:0.84rem;margin-bottom:6px">${escMedia(PDF_STATE.addErr)}</div>` : "") +
       `<div style="display:flex;gap:6px;flex-wrap:wrap">` +
         `<button type="button" class="chip on" id="pdfSaveNewBtn">✓ သိမ်းမည်</button>` +
@@ -32857,6 +32859,7 @@ function pdfHome() {
       `<div class="sub" style="margin-bottom:10px">ဆရာ / ဆရာတော် အမည်ကို နှိပ်၍ ရွေးချယ်မှသာ သက်ဆိုင်ရာ PDF စာအုပ်များ ပေါ်လာပါမည် (စုစုပေါင်း ${bm(all.length)} အုပ် · ဆရာ/ဆရာတော် ${bm(speakers.length)} ပါး)</div>` +
       `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">` +
         `<button type="button" class="chip ${PDF_STATE.showAddForm ? "on" : ""}" id="pdfToggleAddBtn">➕ PDF လင့်ထည့်ရန်</button>` +
+        `<button type="button" class="chip" data-refreshshared="1">🔄 စာရင်းအသစ်ယူရန်</button>` +
         `<label class="chip" style="cursor:pointer;margin:0">📂 စက်ထဲမှ PDF ဖတ်ရန်<input id="localPdfInput" type="file" accept="application/pdf,.pdf" multiple style="display:none"></label>` +
       `</div>` +
       addFormHtml +
@@ -32876,6 +32879,7 @@ function pdfHome() {
     special: "သုတ္တန် / အထူးသင်တန်း",
     silananda: "ဒေါက်တာအရှင်သီလာနန္ဒာ",
     added: "အခြားစာအုပ်များ",
+    shared: "အများမျှဝေချက်",
     custom: "ကိုယ်ပိုင်လင့်",
     local: "စက်ထဲမှဖိုင်"
   };
@@ -32943,7 +32947,8 @@ let MEDIA_STATE = {
   addErr: "",
   delConfirmId: null,
   localItems: [],
-  customItems: []
+  customItems: [],
+  sharedItems: []
 };
 
 try {
@@ -32965,7 +32970,7 @@ function escMedia(s) {
 }
 
 function getAllMediaItems() {
-  return [...MEDIA_STATE.localItems, ...MEDIA_STATE.customItems, ...MEDIA_LIST];
+  return [...MEDIA_STATE.localItems, ...MEDIA_STATE.sharedItems, ...MEDIA_STATE.customItems, ...MEDIA_LIST];
 }
 
 function renderMediaListHtml() {
@@ -32986,7 +32991,7 @@ function renderMediaListHtml() {
   return list.map(it => {
     const isAct = MEDIA_STATE.activeId === it.id;
     const isVideo = it.type === "mp4";
-    const isCustom = it.course === "custom";
+    const isCustom = it.course === "custom" || Boolean(it.shared);
     const badge = isVideo ? "🎬 MP4 ဗီဒီယို" : "🎧 MP3 အသံဖိုင်";
     const safeMediaName = String(it.title || "Dhamma").replace(/[\\/:*?"<>|]/g, "_").trim() || "Dhamma";
     const downloadExt = isVideo ? "mp4" : "mp3";
@@ -33056,6 +33061,7 @@ const MEDIA_COURSE_LABELS = {
   "waryamatharra-mp3": "အသုံးချ အဘိဓမ္မာ (MP3)",
   "tilokarbhivamsa-mp4": "အရှင်တိလောကာဘိဝံသ (MP4)",
   "cakkapala-mp4": "လောကပါလဆရာတော် ဘဒ္ဒန္တ စက္ကပါလ (MP4)",
+  "shared": "အများမျှဝေချက်",
   "custom": "ကိုယ်ပိုင်လင့်"
 };
 
@@ -33079,6 +33085,7 @@ function mediaHome() {
       `<input id="mediaNewSpeaker" type="text" value="${escMedia(defaultSp)}" placeholder="ဆရာ / ဆရာတော် အမည် (ဥပမာ - ဆရာတော် ဦး...)" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:6px">` +
       `<input id="mediaNewTitle" type="text" placeholder="တရားခေါင်းစဉ်" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:6px">` +
       `<input id="mediaNewUrl" type="url" placeholder="MP3 / MP4 လင့် (https://.../file.mp3 သို့မဟုတ် .mp4)" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:8px">` +
+      `<label style="display:flex;align-items:center;gap:6px;font-size:0.86rem;margin-bottom:8px;cursor:pointer"><input id="mediaShareAll" type="checkbox" checked> အားလုံးမြင်ရအောင် မျှဝေမည် (Cloudflare KV)</label>` +
       (MEDIA_STATE.addErr ? `<div style="color:#c0392b;font-size:0.84rem;margin-bottom:6px">${escMedia(MEDIA_STATE.addErr)}</div>` : "") +
       `<div style="display:flex;gap:6px;flex-wrap:wrap">` +
         `<button type="button" class="chip on" id="mediaSaveNewBtn">✓ သိမ်းမည်</button>` +
@@ -34094,16 +34101,47 @@ $("app").onclick = e => {
     render();
     return;
   }
+  if (b.dataset.refreshshared !== undefined) {
+    loadSharedLinks(true);
+    return;
+  }
   if (b.id === "pdfSaveNewBtn") {
     const sEl = document.getElementById("pdfNewSpeaker");
     const tEl = document.getElementById("pdfNewTitle");
     const uEl = document.getElementById("pdfNewUrl");
+    const shEl = document.getElementById("pdfShareAll");
     const speaker = (sEl ? sEl.value : "").trim() || "ကိုယ်ပိုင်ထည့်သွင်းချက်";
     const title = (tEl ? tEl.value : "").trim();
     const url = (uEl ? uEl.value : "").trim();
+    const shareAll = shEl ? shEl.checked : false;
     if (!url || !/^https?:\/\//i.test(url)) {
       PDF_STATE.addErr = "http:// သို့မဟုတ် https:// ဖြင့်စသော PDF လင့်မှန်ကန်စွာ ထည့်ပါ";
       render();
+      return;
+    }
+    if (shareAll && typeof postSharedLink === "function") {
+      b.disabled = true;
+      b.textContent = "သိမ်းနေသည်...";
+      postSharedLink({ kind: "pdf", speaker, title, url }).then(res => {
+        if (res && res.ok) {
+          PDF_STATE.speaker = speaker;
+          PDF_STATE.cat = "all";
+          PDF_STATE.showAddForm = false;
+          PDF_STATE.addErr = "";
+          if (res.item && res.item.id) PDF_STATE.activeId = res.item.id;
+          render();
+          return;
+        }
+        const id = "cpdf_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+        PDF_STATE.customItems.unshift({ id, catId: "custom", cat: "ကိုယ်ပိုင်လင့်", title: title || url.split("/").pop().replace(/\.pdf$/i, "") || "PDF စာအုပ်", speaker, url });
+        saveCustomPdfs();
+        PDF_STATE.speaker = speaker;
+        PDF_STATE.cat = "all";
+        PDF_STATE.showAddForm = false;
+        PDF_STATE.addErr = "";
+        PDF_STATE.activeId = id;
+        render();
+      });
       return;
     }
     const id = "cpdf_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
@@ -34184,6 +34222,11 @@ $("app").onclick = e => {
   }
   if (b.dataset.pdfdel !== undefined) {
     if (PDF_STATE.delConfirmId === b.dataset.pdfdel) {
+      const targetShared = PDF_STATE.sharedItems.find(x => x.id === b.dataset.pdfdel);
+      if (targetShared && typeof deleteSharedLink === "function") {
+        deleteSharedLink("pdf", b.dataset.pdfdel);
+        return;
+      }
       PDF_STATE.customItems = PDF_STATE.customItems.filter(x => x.id !== b.dataset.pdfdel);
       if (PDF_STATE.activeId === b.dataset.pdfdel) PDF_STATE.activeId = null;
       PDF_STATE.delConfirmId = null;
@@ -34223,15 +34266,46 @@ $("app").onclick = e => {
     const sEl = document.getElementById("mediaNewSpeaker");
     const tEl = document.getElementById("mediaNewTitle");
     const uEl = document.getElementById("mediaNewUrl");
+    const shEl = document.getElementById("mediaShareAll");
     const speaker = (sEl ? sEl.value : "").trim() || "ကိုယ်ပိုင်ထည့်သွင်းချက်";
     const title = (tEl ? tEl.value : "").trim();
     const url = (uEl ? uEl.value : "").trim();
+    const shareAll = shEl ? shEl.checked : false;
     if (!url || !/^https?:\/\//i.test(url)) {
       MEDIA_STATE.addErr = "http:// သို့မဟုတ် https:// ဖြင့်စသော MP3/MP4 လင့်မှန်ကန်စွာ ထည့်ပါ";
       render();
       return;
     }
     const isVid = /\.mp4(\?|$)/i.test(url);
+    if (shareAll && typeof postSharedLink === "function") {
+      b.disabled = true;
+      b.textContent = "သိမ်းနေသည်...";
+      postSharedLink({ kind: "media", type: isVid ? "mp4" : "mp3", speaker, title, url }).then(res => {
+        if (res && res.ok) {
+          MEDIA_STATE.speaker = speaker;
+          MEDIA_STATE.course = "all";
+          MEDIA_STATE.sec = "all";
+          MEDIA_STATE.type = "all";
+          MEDIA_STATE.showAddForm = false;
+          MEDIA_STATE.addErr = "";
+          if (res.item && res.item.id) MEDIA_STATE.activeId = res.item.id;
+          render();
+          return;
+        }
+        const id = "cmedia_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
+        MEDIA_STATE.customItems.unshift({ id, type: isVid ? "mp4" : "mp3", course: "custom", sec: "all", cat: "ကိုယ်ပိုင်လင့်", title: title || url.split("/").pop().replace(/\.(mp3|mp4)$/i, "") || "တရားတော်", speaker, duration: "", url, desc: "" });
+        saveCustomMedia();
+        MEDIA_STATE.speaker = speaker;
+        MEDIA_STATE.course = "all";
+        MEDIA_STATE.sec = "all";
+        MEDIA_STATE.type = "all";
+        MEDIA_STATE.showAddForm = false;
+        MEDIA_STATE.addErr = "";
+        MEDIA_STATE.activeId = id;
+        render();
+      });
+      return;
+    }
     const id = "cmedia_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
     MEDIA_STATE.customItems.unshift({
       id,
@@ -34258,6 +34332,11 @@ $("app").onclick = e => {
   }
   if (b.dataset.mdel !== undefined) {
     if (MEDIA_STATE.delConfirmId === b.dataset.mdel) {
+      const targetShared = MEDIA_STATE.sharedItems.find(x => x.id === b.dataset.mdel);
+      if (targetShared && typeof deleteSharedLink === "function") {
+        deleteSharedLink("media", b.dataset.mdel);
+        return;
+      }
       MEDIA_STATE.customItems = MEDIA_STATE.customItems.filter(x => x.id !== b.dataset.mdel);
       if (MEDIA_STATE.activeId === b.dataset.mdel) MEDIA_STATE.activeId = null;
       MEDIA_STATE.delConfirmId = null;
@@ -34770,6 +34849,74 @@ const API_CONFIG = {
   geminiApiKey: "",
   timeoutMs: 8000
 };
+
+function getSharedLinksEndpoint() {
+  const base = (API_CONFIG && API_CONFIG.aiProxyUrl) ? API_CONFIG.aiProxyUrl.replace(/\/ask-ai\/?$/, "") : "";
+  return base ? `${base}/shared-links` : "";
+}
+
+async function loadSharedLinks(forceRender) {
+  const endpoint = getSharedLinksEndpoint();
+  if (!endpoint) return;
+  try {
+    const data = await fetchJsonWithTimeout(endpoint, { method: "GET" }, 8000);
+    if (data && data.ok) {
+      if (Array.isArray(data.pdfs)) PDF_STATE.sharedItems = data.pdfs;
+      if (Array.isArray(data.media)) MEDIA_STATE.sharedItems = data.media;
+      if (forceRender || (typeof tab !== "undefined" && (tab === "pdf" || tab === "media"))) {
+        if (typeof render === "function") render();
+      }
+    }
+  } catch (_) {}
+}
+
+async function postSharedLink(payload) {
+  const endpoint = getSharedLinksEndpoint();
+  if (!endpoint) return null;
+  try {
+    const data = await fetchJsonWithTimeout(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }, 10000);
+    if (data && data.ok) {
+      if (Array.isArray(data.pdfs)) PDF_STATE.sharedItems = data.pdfs;
+      if (Array.isArray(data.media)) MEDIA_STATE.sharedItems = data.media;
+      return data;
+    }
+    return null;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function deleteSharedLink(kind, id) {
+  const endpoint = getSharedLinksEndpoint();
+  if (!endpoint) return;
+  const pin = window.prompt("မျှဝေထားသော လင့်ကို ဖျက်ရန် Admin PIN ထည့်ပါ (မသတ်မှတ်ထားပါက OK နှိပ်ပါ):", "");
+  if (pin === null) return;
+  try {
+    const res = await fetch(`${endpoint}?kind=${encodeURIComponent(kind)}&id=${encodeURIComponent(id)}`, {
+      method: "DELETE",
+      headers: pin ? { "X-Admin-Pin": pin } : {}
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      window.alert(data?.error || "ဖျက်၍မရပါ။");
+      return;
+    }
+    if (Array.isArray(data.pdfs)) PDF_STATE.sharedItems = data.pdfs;
+    if (Array.isArray(data.media)) MEDIA_STATE.sharedItems = data.media;
+    PDF_STATE.delConfirmId = null;
+    MEDIA_STATE.delConfirmId = null;
+    if (typeof render === "function") render();
+  } catch (_) {
+    window.alert("ချိတ်ဆက်မှု မအောင်မြင်ပါ။");
+  }
+}
+
+loadSharedLinks(false);
+
 
 // Timeout ပါတဲ့ safe fetch helper
 async function fetchJsonWithTimeout(url, options = {}, timeoutMs = API_CONFIG.timeoutMs) {
