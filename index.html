@@ -32815,7 +32815,8 @@ function pdfHome() {
       `<div style="font-weight:700;font-size:0.9rem;margin-bottom:8px">➕ PDF လင့်အသစ် ထည့်သွင်းရန်</div>` +
       `<input id="pdfNewSpeaker" type="text" value="${escMedia(defaultSp)}" placeholder="ဆရာ / ဆရာတော် အမည် (မထည့်ပါက ကိုယ်ပိုင်ထည့်သွင်းချက်)" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:6px">` +
       `<input id="pdfNewTitle" type="text" placeholder="စာအုပ်ခေါင်းစဉ် (ဥပမာ - အဘိဓမ္မာမှတ်စု)" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:6px">` +
-      `<input id="pdfNewUrl" type="url" placeholder="PDF လင့် (https://.../file.pdf)" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:8px">` +
+      `<input id="pdfNewUrl" type="url" placeholder="PDF လင့် (https://.../file.pdf) — သို့မဟုတ် အောက်တွင် PDF ဖိုင်တိုက်ရိုက်ရွေးတင်ပါ" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:6px">` +
+      `<div style="margin-bottom:8px;font-size:0.85rem">☁️ <b>သို့မဟုတ် Archive.org သို့ PDF ဖိုင် Upload တင်ရန် (95MB အောက်):</b><br><input id="pdfArchiveFile" type="file" accept="application/pdf,.pdf" style="margin-top:4px;max-width:100%"></div>` +
       `<label style="display:flex;align-items:center;gap:6px;font-size:0.86rem;margin-bottom:8px;cursor:pointer"><input id="pdfShareAll" type="checkbox" checked> အားလုံးမြင်ရအောင် မျှဝေမည် (Cloudflare KV)</label>` +
       (PDF_STATE.addErr ? `<div style="color:#c0392b;font-size:0.84rem;margin-bottom:6px">${escMedia(PDF_STATE.addErr)}</div>` : "") +
       `<div style="display:flex;gap:6px;flex-wrap:wrap">` +
@@ -32979,7 +32980,10 @@ function renderMediaListHtml() {
   const q = (MEDIA_STATE.q || "").trim().toLowerCase();
   const list = all.filter(it => {
     if ((it.speaker || "အခြား") !== MEDIA_STATE.speaker) return false;
-    if (MEDIA_STATE.type !== "all" && it.type !== MEDIA_STATE.type) return false;
+    if (MEDIA_STATE.type !== "all") {
+      if (MEDIA_STATE.type === "mp4") { if (it.type !== "mp4" && it.type !== "youtube") return false; }
+      else if (it.type !== MEDIA_STATE.type) return false;
+    }
     if (MEDIA_STATE.course !== "all" && it.course && it.course !== MEDIA_STATE.course) return false;
     if (MEDIA_STATE.sec !== "all" && it.sec && it.sec !== MEDIA_STATE.sec) return false;
     if (q && !(`${it.title} ${it.speaker} ${it.cat} ${it.desc}`.toLowerCase().includes(q))) return false;
@@ -32990,22 +32994,26 @@ function renderMediaListHtml() {
   }
   return list.map(it => {
     const isAct = MEDIA_STATE.activeId === it.id;
-    const isVideo = it.type === "mp4";
+    const ytId = getYoutubeId(it.url);
+    const isYt = Boolean(ytId) || it.type === "youtube";
+    const isVideo = it.type === "mp4" || isYt;
     const isCustom = it.course === "custom" || Boolean(it.shared);
-    const badge = isVideo ? "🎬 MP4 ဗီဒီယို" : "🎧 MP3 အသံဖိုင်";
+    const badge = isYt ? "▶️ YouTube ဗီဒီယို" : (isVideo ? "🎬 MP4 ဗီဒီယို" : "🎧 MP3 အသံဖိုင်");
     const safeMediaName = String(it.title || "Dhamma").replace(/[\\/:*?"<>|]/g, "_").trim() || "Dhamma";
     const downloadExt = isVideo ? "mp4" : "mp3";
-    const downloadLink = /^https?:/i.test(it.url) ? `<a class="chip" href="${escMedia(it.url)}" download="${escMedia(safeMediaName)}.${downloadExt}" rel="noopener noreferrer" style="text-decoration:none;white-space:nowrap">⬇ ${isVideo ? "MP4" : "MP3"} ဒေါင်းလုဒ်</a>` : "";
-    const extLink = /^https?:/i.test(it.url) ? `<a class="chip" href="${escMedia(it.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;white-space:nowrap">🔗 လင့်ဖွင့်</a>` : "";
+    const downloadLink = (!isYt && /^https?:/i.test(it.url)) ? `<a class="chip" href="${escMedia(it.url)}" download="${escMedia(safeMediaName)}.${downloadExt}" rel="noopener noreferrer" style="text-decoration:none;white-space:nowrap">⬇ ${isVideo ? "MP4" : "MP3"} ဒေါင်းလုဒ်</a>` : "";
+    const extLink = /^https?:/i.test(it.url) ? `<a class="chip" href="${escMedia(it.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;white-space:nowrap">🔗 ${isYt ? "YouTube တွင်ဖွင့်" : "လင့်ဖွင့်"}</a>` : "";
     const delBtn = isCustom
       ? `<button type="button" class="chip ${MEDIA_STATE.delConfirmId === it.id ? "on" : ""}" data-mdel="${escMedia(it.id)}" style="white-space:nowrap">${MEDIA_STATE.delConfirmId === it.id ? "✓ ဖျက်ရန်သေချာ" : "🗑️"}</button>`
       : "";
     const inlinePlayer = isAct ? (
       `<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)">` +
-        (isVideo
+        (isYt && ytId
+          ? `<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;background:#000"><iframe src="https://www.youtube.com/embed/${escMedia(ytId)}?rel=0" title="${escMedia(it.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe></div>`
+          : isVideo
           ? `<video id="mediaPlayerEl" controls playsinline preload="metadata" src="${escMedia(it.url)}" style="width:100%;max-height:360px;border-radius:10px;background:#000"></video>`
           : `<audio id="mediaPlayerEl" controls preload="metadata" src="${escMedia(it.url)}" style="width:100%;margin-top:4px"></audio>`) +
-        `<div id="mediaErrMsg" style="display:none;margin-top:8px;font-size:0.85rem;color:#c0392b;line-height:1.5">⚠️ ဤ Player အတွင်း တိုက်ရိုက်ဖွင့်၍မရပါက “🔗 လင့်ဖွင့်” ခလုတ်ကို နှိပ်၍ Browser Tab အသစ်ဖြင့် ကြည့်ရှု/Download ပြုလုပ်နိုင်ပါသည် (သို့မဟုတ် စက်ထဲမှ ဖိုင်ကို ရွေးဖွင့်နိုင်ပါသည်)။</div>` +
+        (isYt ? "" : `<div id="mediaErrMsg" style="display:none;margin-top:8px;font-size:0.85rem;color:#c0392b;line-height:1.5">⚠️ ဤ Player အတွင်း တိုက်ရိုက်ဖွင့်၍မရပါက “🔗 လင့်ဖွင့်” ခလုတ်ကို နှိပ်၍ Browser Tab အသစ်ဖြင့် ကြည့်ရှု/Download ပြုလုပ်နိုင်ပါသည် (သို့မဟုတ် စက်ထဲမှ ဖိုင်ကို ရွေးဖွင့်နိုင်ပါသည်)။</div>`) +
       `</div>`
     ) : "";
     return `<div class="box" style="border-color:${isAct ? "var(--ac)" : "var(--ln)"};border-width:${isAct ? "1.5px" : "1px"};margin-bottom:10px">` +
@@ -33072,7 +33080,7 @@ function mediaHome() {
     const sp = x.speaker || "အခြား";
     if (!spMap.has(sp)) spMap.set(sp, { mp3: 0, mp4: 0 });
     const stObj = spMap.get(sp);
-    if (x.type === "mp4") stObj.mp4++;
+    if (x.type === "mp4" || x.type === "youtube") stObj.mp4++;
     else stObj.mp3++;
   });
   const speakers = [...spMap.entries()];
@@ -33084,7 +33092,8 @@ function mediaHome() {
       `<div style="font-weight:700;font-size:0.9rem;margin-bottom:8px">➕ အသံ / ဗီဒီယို လင့်အသစ် ထည့်သွင်းရန်</div>` +
       `<input id="mediaNewSpeaker" type="text" value="${escMedia(defaultSp)}" placeholder="ဆရာ / ဆရာတော် အမည် (ဥပမာ - ဆရာတော် ဦး...)" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:6px">` +
       `<input id="mediaNewTitle" type="text" placeholder="တရားခေါင်းစဉ်" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:6px">` +
-      `<input id="mediaNewUrl" type="url" placeholder="MP3 / MP4 လင့် (https://.../file.mp3 သို့မဟုတ် .mp4)" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:8px">` +
+      `<input id="mediaNewUrl" type="url" placeholder="YouTube / MP3 / MP4 လင့် (https://youtu.be/... သို့မဟုတ် .mp3/.mp4)" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:6px">` +
+      `<div style="margin-bottom:8px;font-size:0.85rem">☁️ <b>သို့မဟုတ် Archive.org သို့ MP3 ဖိုင် Upload တင်ရန် (95MB အောက်):</b><br><input id="mediaArchiveFile" type="file" accept="audio/mpeg,.mp3" style="margin-top:4px;max-width:100%"></div>` +
       `<label style="display:flex;align-items:center;gap:6px;font-size:0.86rem;margin-bottom:8px;cursor:pointer"><input id="mediaShareAll" type="checkbox" checked> အားလုံးမြင်ရအောင် မျှဝေမည် (Cloudflare KV)</label>` +
       (MEDIA_STATE.addErr ? `<div style="color:#c0392b;font-size:0.84rem;margin-bottom:6px">${escMedia(MEDIA_STATE.addErr)}</div>` : "") +
       `<div style="display:flex;gap:6px;flex-wrap:wrap">` +
@@ -33131,12 +33140,12 @@ function mediaHome() {
     if (c > 0) secs.push([k, lbl, c]);
   });
   const mp3Count = coursePool.filter(x => x.type === "mp3").length;
-  const mp4Count = coursePool.filter(x => x.type === "mp4").length;
+  const mp4Count = coursePool.filter(x => x.type === "mp4" || x.type === "youtube").length;
 
   let h = `<div class="box subject-selector-box">` +
     `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">` +
       `<button type="button" class="chip" data-mspeaker="">← ဆရာ / ဆရာတော်များ စာရင်းသို့</button>` +
-      `<span style="font-size:0.86rem;opacity:0.8">🎬 ${bm(spPool.filter(x => x.type === "mp4").length)} · 🎧 ${bm(spPool.filter(x => x.type === "mp3").length)}</span>` +
+      `<span style="font-size:0.86rem;opacity:0.8">🎬 ${bm(spPool.filter(x => x.type === "mp4" || x.type === "youtube").length)} · 🎧 ${bm(spPool.filter(x => x.type === "mp3").length)}</span>` +
     `</div>` +
     `<h3>🎙️ ${escMedia(MEDIA_STATE.speaker)}</h3>` +
     (courses.length > 1 ? `<div class="chips" style="margin:10px 0 8px">${courses.map(([k, lbl, cnt]) => `<button class="chip ${MEDIA_STATE.course === k ? "on" : ""}" data-mcourse="${escMedia(k)}">${escMedia(lbl)}<i>${bm(cnt)}</i></button>`).join("")}</div>` : `<div style="height:8px"></div>`) +
@@ -34114,8 +34123,27 @@ $("app").onclick = e => {
     const title = (tEl ? tEl.value : "").trim();
     const url = (uEl ? uEl.value : "").trim();
     const shareAll = shEl ? shEl.checked : false;
+    const fEl = document.getElementById("pdfArchiveFile");
+    const upFile = fEl && fEl.files && fEl.files[0];
+    if (upFile) {
+      b.disabled = true;
+      b.textContent = "Archive.org သို့ တင်နေသည်...";
+      uploadArchiveFile(upFile, speaker, title).then(res => {
+        if (res && res.ok) {
+          PDF_STATE.speaker = speaker;
+          PDF_STATE.cat = "all";
+          PDF_STATE.showAddForm = false;
+          PDF_STATE.addErr = "";
+          if (res.item && res.item.id) PDF_STATE.activeId = res.item.id;
+        } else {
+          PDF_STATE.addErr = res?.error || "Upload မအောင်မြင်ပါ။";
+        }
+        render();
+      });
+      return;
+    }
     if (!url || !/^https?:\/\//i.test(url)) {
-      PDF_STATE.addErr = "http:// သို့မဟုတ် https:// ဖြင့်စသော PDF လင့်မှန်ကန်စွာ ထည့်ပါ";
+      PDF_STATE.addErr = "PDF လင့် ထည့်ပါ (သို့မဟုတ်) PDF ဖိုင် ရွေးချယ်ပါ";
       render();
       return;
     }
@@ -34271,16 +34299,39 @@ $("app").onclick = e => {
     const title = (tEl ? tEl.value : "").trim();
     const url = (uEl ? uEl.value : "").trim();
     const shareAll = shEl ? shEl.checked : false;
+    const fEl = document.getElementById("mediaArchiveFile");
+    const upFile = fEl && fEl.files && fEl.files[0];
+    if (upFile) {
+      b.disabled = true;
+      b.textContent = "Archive.org သို့ တင်နေသည်...";
+      uploadArchiveFile(upFile, speaker, title).then(res => {
+        if (res && res.ok) {
+          MEDIA_STATE.speaker = speaker;
+          MEDIA_STATE.course = "all";
+          MEDIA_STATE.sec = "all";
+          MEDIA_STATE.type = "all";
+          MEDIA_STATE.showAddForm = false;
+          MEDIA_STATE.addErr = "";
+          if (res.item && res.item.id) MEDIA_STATE.activeId = res.item.id;
+        } else {
+          MEDIA_STATE.addErr = res?.error || "Upload မအောင်မြင်ပါ။";
+        }
+        render();
+      });
+      return;
+    }
     if (!url || !/^https?:\/\//i.test(url)) {
-      MEDIA_STATE.addErr = "http:// သို့မဟုတ် https:// ဖြင့်စသော MP3/MP4 လင့်မှန်ကန်စွာ ထည့်ပါ";
+      MEDIA_STATE.addErr = "YouTube / MP3 / MP4 လင့် ထည့်ပါ (သို့မဟုတ်) MP3 ဖိုင် ရွေးချယ်ပါ";
       render();
       return;
     }
+    const isYt = Boolean(getYoutubeId(url));
     const isVid = /\.mp4(\?|$)/i.test(url);
+    const mType = isYt ? "youtube" : (isVid ? "mp4" : "mp3");
     if (shareAll && typeof postSharedLink === "function") {
       b.disabled = true;
       b.textContent = "သိမ်းနေသည်...";
-      postSharedLink({ kind: "media", type: isVid ? "mp4" : "mp3", speaker, title, url }).then(res => {
+      postSharedLink({ kind: "media", type: mType, speaker, title, url }).then(res => {
         if (res && res.ok) {
           MEDIA_STATE.speaker = speaker;
           MEDIA_STATE.course = "all";
@@ -34293,7 +34344,7 @@ $("app").onclick = e => {
           return;
         }
         const id = "cmedia_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
-        MEDIA_STATE.customItems.unshift({ id, type: isVid ? "mp4" : "mp3", course: "custom", sec: "all", cat: "ကိုယ်ပိုင်လင့်", title: title || url.split("/").pop().replace(/\.(mp3|mp4)$/i, "") || "တရားတော်", speaker, duration: "", url, desc: "" });
+        MEDIA_STATE.customItems.unshift({ id, type: mType, course: "custom", sec: "all", cat: "ကိုယ်ပိုင်လင့်", title: title || url.split("/").pop().replace(/\.(mp3|mp4)$/i, "") || "တရားတော်", speaker, duration: "", url, desc: "" });
         saveCustomMedia();
         MEDIA_STATE.speaker = speaker;
         MEDIA_STATE.course = "all";
@@ -34309,7 +34360,7 @@ $("app").onclick = e => {
     const id = "cmedia_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6);
     MEDIA_STATE.customItems.unshift({
       id,
-      type: isVid ? "mp4" : "mp3",
+      type: mType,
       course: "custom",
       sec: "all",
       cat: "ကိုယ်ပိုင်လင့်",
@@ -34849,6 +34900,35 @@ const API_CONFIG = {
   geminiApiKey: "",
   timeoutMs: 8000
 };
+
+
+function getYoutubeId(url) {
+  const s = String(url || "").trim();
+  const m = s.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : "";
+}
+
+function getUploadArchiveEndpoint() {
+  const base = (API_CONFIG && API_CONFIG.aiProxyUrl) ? API_CONFIG.aiProxyUrl.replace(/\/ask-ai\/?$/, "") : "";
+  return base ? `${base}/upload-archive` : "";
+}
+
+async function uploadArchiveFile(file, speaker, title) {
+  const endpoint = getUploadArchiveEndpoint();
+  if (!endpoint) return { error: "Worker URL မရှိပါ။" };
+  const fd = new FormData();
+  fd.append("file", file);
+  fd.append("speaker", speaker || "");
+  fd.append("title", title || "");
+  const res = await fetch(endpoint, { method: "POST", body: fd });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || !data.ok) {
+    return { error: data?.error || `Upload မအောင်မြင်ပါ (HTTP ${res.status})` };
+  }
+  if (Array.isArray(data.pdfs)) PDF_STATE.sharedItems = data.pdfs;
+  if (Array.isArray(data.media)) MEDIA_STATE.sharedItems = data.media;
+  return data;
+}
 
 function getSharedLinksEndpoint() {
   const base = (API_CONFIG && API_CONFIG.aiProxyUrl) ? API_CONFIG.aiProxyUrl.replace(/\/ask-ai\/?$/, "") : "";
