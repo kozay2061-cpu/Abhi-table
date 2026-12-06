@@ -26161,6 +26161,9 @@ function renderMediaListHtml() {
     const isAct = MEDIA_STATE.activeId === it.id;
     const isVideo = it.type === "mp4";
     const badge = isVideo ? "🎬 MP4 ဗီဒီယို" : "🎧 MP3 အသံဖိုင်";
+    const safeMediaName = String(it.title || "Dhamma").replace(/[\\/:*?"<>|]/g, "_").trim() || "Dhamma";
+    const downloadExt = isVideo ? "mp4" : "mp3";
+    const downloadLink = /^https?:/i.test(it.url) ? `<a class="chip" href="${escMedia(it.url)}" download="${escMedia(safeMediaName)}.${downloadExt}" rel="noopener noreferrer" style="text-decoration:none;white-space:nowrap">⬇ ${isVideo ? "MP4" : "MP3"} ဒေါင်းလုဒ်</a>` : "";
     const extLink = /^https?:/i.test(it.url) ? `<a class="chip" href="${escMedia(it.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;white-space:nowrap">🔗 လင့်ဖွင့်</a>` : "";
     const inlinePlayer = isAct ? (
       `<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)">` +
@@ -26180,6 +26183,7 @@ function renderMediaListHtml() {
         `</div>` +
         `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">` +
           `<button class="chip ${isAct ? "on" : ""}" data-mplay="${escMedia(it.id)}" style="white-space:nowrap">${isAct ? "▼ ပိတ်မည်" : "▶ ဖွင့်မည်"}</button>` +
+          downloadLink +
           extLink +
         `</div>` +
       `</div>` +
