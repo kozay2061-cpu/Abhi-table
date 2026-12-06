@@ -32712,7 +32712,7 @@ function renderPdfViewerBox(it, isModal) {
     : `<button type="button" class="chip" data-pdffull="${escMedia(it.id)}">⛶ မျက်နှာပြင်အပြည့်</button>`;
   const extBtn = !isBlob
     ? `<a class="chip" href="${escMedia(it.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">🔗 Tab အသစ်</a>`
-    : `<a class="chip" href="${escMedia(it.url)}" download="${escMedia(it.title)}.pdf" style="text-decoration:none">⬇ Download</a>`;
+    : `<a class="chip" href="${escMedia(it.url)}" download="${escMedia(it.title)}.pdf" target="_blank" rel="noopener noreferrer" style="text-decoration:none">⬇ Download</a>`;
 
   const bodyContent = isBlob
     ? `<div id="localPdfCanvasWrap" style="text-align:center">` +
@@ -33002,7 +33002,7 @@ function renderMediaListHtml() {
     const safeMediaName = String(it.title || "Dhamma").replace(/[\\/:*?"<>|]/g, "_").trim() || "Dhamma";
     const downloadExt = isVideo ? "mp4" : "mp3";
     const dlHref = (!isYt && /^https?:/i.test(it.url)) ? getMediaDownloadHref(it.url) : "";
-    const downloadLink = dlHref ? `<a class="chip" href="${escMedia(dlHref)}" download="${escMedia(safeMediaName)}.${downloadExt}" rel="noopener noreferrer" style="text-decoration:none;white-space:nowrap">⬇ ${isVideo ? "MP4" : "MP3"} ဒေါင်းလုဒ်</a>` : "";
+    const downloadLink = dlHref ? `<a class="chip" href="${escMedia(dlHref)}" download="${escMedia(safeMediaName)}.${downloadExt}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;white-space:nowrap">⬇ ${isVideo ? "MP4" : "MP3"} ဒေါင်းလုဒ်</a>` : "";
     const extLink = /^https?:/i.test(it.url) ? `<a class="chip" href="${escMedia(it.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;white-space:nowrap">🔗 ${isYt ? "YouTube တွင်ဖွင့်" : "လင့်ဖွင့်"}</a>` : "";
     const delBtn = isCustom
       ? `<button type="button" class="chip ${MEDIA_STATE.delConfirmId === it.id ? "on" : ""}" data-mdel="${escMedia(it.id)}" style="white-space:nowrap">${MEDIA_STATE.delConfirmId === it.id ? "✓ ဖျက်ရန်သေချာ" : "🗑️"}</button>`
