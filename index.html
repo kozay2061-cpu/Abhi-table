@@ -26163,7 +26163,10 @@ function renderMediaListHtml() {
     const badge = isVideo ? "🎬 MP4 ဗီဒီယို" : "🎧 MP3 အသံဖိုင်";
     const safeMediaName = String(it.title || "Dhamma").replace(/[\\/:*?"<>|]/g, "_").trim() || "Dhamma";
     const downloadExt = isVideo ? "mp4" : "mp3";
-    const downloadLink = /^https?:/i.test(it.url) ? `<a class="chip" href="${escMedia(it.url)}" download="${escMedia(safeMediaName)}.${downloadExt}" rel="noopener noreferrer" style="text-decoration:none;white-space:nowrap">⬇ ${isVideo ? "MP4" : "MP3"} ဒေါင်းလုဒ်</a>` : "";
+    const DL_PROXY = "https://summer-wood-41b4.sback0065.workers.dev/download?url=";
+const downloadLink = /^https?:/i.test(it.url)
+  ? `<a class="chip" href="${DL_PROXY}${encodeURIComponent(it.url)}" rel="noopener noreferrer" style="text-decoration:none;white-space:nowrap">⬇ ${isVideo ? "MP4" : "MP3"} ဒေါင်းလုဒ်</a>`
+  : "";
     const extLink = /^https?:/i.test(it.url) ? `<a class="chip" href="${escMedia(it.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;white-space:nowrap">🔗 လင့်ဖွင့်</a>` : "";
     const inlinePlayer = isAct ? (
       `<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)">` +
