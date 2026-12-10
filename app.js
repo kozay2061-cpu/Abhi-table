@@ -33335,28 +33335,46 @@ function tblHome() {
 }
 
 
-let tab = "list", fa = "ဝေဒနာ", st = [];
+let tab = "list", fa = "ဝေဒနာ", st = [], tabMenuOpen = false;
+const TAB_ITEMS = [
+  ["list", "စိတ်စာရင်း"],
+  ["flt", "ခေါင်းစဉ်ဖြင့် ရှာရန်"],
+  ["vithi", "ဝီထိ"],
+  ["rupa", "ရုပ် ၂၈"],
+  ["exp", "ရှင်းလင်းချက်"],
+  ["tbl", "ဇယား"],
+  ["ai", "AI"],
+  ["gl", "အဓိပ္ပါယ်"],
+  ["study", "ကျက်ရန်"],
+  ["exam", "မေးခွန်း"],
+  ["past", "မေးခွန်းဟောင်း"],
+  ["media", "အသံ/ဗီဒီယို"],
+  ["pdf", "PDF စာအုပ်"],
+  ["mine", "ကိုယ်ပိုင်"],
+  ["contact", "ဆက်သွယ်ရန်"]
+];
 
 function render() {
   const s = st[st.length - 1];
   let h = "";
   if (!s) {
-    h = sysBar() + `<div class="seg">` +
-      `<button data-t="list" aria-pressed="${tab == "list"}">စိတ်စာရင်း</button>` +
-      `<button data-t="flt" aria-pressed="${tab == "flt"}">ခေါင်းစဉ်ဖြင့် ရှာရန်</button>` +
-      `<button data-t="vithi" aria-pressed="${tab == "vithi"}">ဝီထိ</button>` +
-      `<button data-t="rupa" aria-pressed="${tab == "rupa"}">ရုပ် ၂၈</button>` +
-      `<button data-t="exp" aria-pressed="${tab == "exp"}">ရှင်းလင်းချက်</button>` +
-      `<button data-t="tbl" aria-pressed="${tab == "tbl"}">ဇယား</button>` +
-      `<button data-t="ai" aria-pressed="${tab == "ai"}">AI</button>` +
-      `<button data-t="gl" aria-pressed="${tab == "gl"}">အဓိပ္ပါယ်</button>` +
-      `<button data-t="study" aria-pressed="${tab == "study"}">ကျက်ရန်</button>` +
-      `<button data-t="exam" aria-pressed="${tab == "exam"}">မေးခွန်း</button>` +
-      `<button data-t="past" aria-pressed="${tab == "past"}">မေးခွန်းဟောင်း</button>` +
-      `<button data-t="media" aria-pressed="${tab == "media"}">အသံ/ဗီဒီယို</button>` +
-      `<button data-t="pdf" aria-pressed="${tab == "pdf"}">PDF စာအုပ်</button>` +
-      `<button data-t="mine" aria-pressed="${tab == "mine"}">ကိုယ်ပိုင်</button>` +
-      `<button data-t="contact" aria-pressed="${tab == "contact"}">ဆက်သွယ်ရန်</button>` +
+    const activeTabItem = TAB_ITEMS.find(([k]) => k === tab) || TAB_ITEMS[0];
+    h = sysBar() +
+      `<div class="tab-menu-wrap">` +
+        `<div class="tab-menu-bar">` +
+          `<button type="button" class="tab-menu-toggle" data-toggle-menu="1" aria-expanded="${tabMenuOpen}">` +
+            `<span class="tab-menu-icon">${tabMenuOpen ? "✕" : "☰"}</span>` +
+            `<span>မီနူး</span>` +
+          `</button>` +
+          `<div class="tab-menu-current">${esc(activeTabItem[1])}</div>` +
+        `</div>` +
+        (tabMenuOpen
+          ? `<div class="seg tab-menu-panel">` +
+              TAB_ITEMS.map(([k, lbl]) =>
+                `<button type="button" data-t="${k}" aria-pressed="${tab == k}">${lbl}</button>`
+              ).join("") +
+            `</div>`
+          : ``) +
       `</div>`;
 
     // အောက်နားတွင် tab == "exp" ဖြစ်လျှင် ရှင်းလင်းချက် ပြရန် ထည့်ပါ
@@ -33873,7 +33891,12 @@ $("app").onclick = e => {
     render();
     return;
   }
-    else if (b.dataset.t) {
+  else if (b.dataset.toggleMenu) {
+    tabMenuOpen = !tabMenuOpen;
+    render();
+    return;
+  }
+  else if (b.dataset.t) {
     if (b.dataset.t == "exam" && EXAM.pool.length) {
       EXAM.pool = []; EXAM.pos = 0; EXAM.show = false; EXAM.review = false;
     }
@@ -33881,6 +33904,7 @@ $("app").onclick = e => {
       ST.m = "card"; ST.q = null; ST.f = 0;
     }
     tab = b.dataset.t;
+    tabMenuOpen = false;
     render();
   }
 

@@ -67,6 +67,55 @@ button{
 button:active{transform:scale(.98)}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
+.tab-menu-wrap{
+  margin-bottom:12px;
+}
+.tab-menu-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:var(--tint);
+  border:1px solid var(--ln);
+  border-radius:14px;
+  padding:6px 10px;
+}
+.tab-menu-toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  border:1.5px solid var(--ac);
+  background:var(--ac);
+  color:var(--act);
+  border-radius:10px;
+  padding:6px 12px;
+  font-size:0.875rem;
+  font-weight:700;
+  line-height:1.4;
+}
+.tab-menu-icon{
+  font-size:0.95rem;
+  line-height:1;
+}
+.tab-menu-current{
+  font-weight:700;
+  font-size:0.88rem;
+  color:var(--gt);
+  background:var(--gold);
+  padding:4px 12px;
+  border-radius:999px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:65%;
+}
+.tab-menu-panel{
+  margin-top:8px;
+  margin-bottom:0;
+  border:1.5px solid var(--gold);
+  box-shadow:var(--sh);
+}
+
 .seg{
   display:flex;
   flex-wrap:wrap;
