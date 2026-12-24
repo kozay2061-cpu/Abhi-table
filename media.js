@@ -1,5 +1,3 @@
-// Editable content data. Preserve the existing object field names.
-
 const MEDIA_LIST = [
   {
     "id": "m1",

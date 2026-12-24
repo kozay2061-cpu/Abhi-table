@@ -886,7 +886,7 @@ function examStart(review = false) {
 }
 
 
-const PAST_YEARS = ["၁၉၇၂-ခုနှစ်", "၁၉၇၅-ခုနှစ်", "၁၉၇၆-ခုနှစ်", "၁၉၇၇-ခုနှစ်", "၁၉၇၈-ခုနှစ်", "၁၉၇၉-ခုနှစ်", "၁၉၈၀-ခုနှစ်", "၁၉၈၁-ခုနှစ်", "၁၉၈၂-ခုနှစ်", "၁၉၈၃-ခုနှစ်", "၁၉၈၄-ခုနှစ်", "၁၉၈၅-ခုနှစ်", "၁၉၈၆-ခုနှစ်", "၁၉၈၇-ခုနှစ်", "၁၉၈၈-ခုနှစ်", "၁၉၈၉-ခုနှစ်", "၁၉၉၀-ခုနှစ်", "၁၉၉၁-ခုနှစ်", "၁၉၉၂-ခုနှစ်", "၁၉၉၃-ခုနှစ်", "၁၉၉၄-ခုနှစ်", "၁၉၉၅-ခုနှစ်", "၁၉၉၆-ခုနှစ်", "၁၉၉၇-ခုနှစ်", "၁၉၉၈-ခုနှစ်", "၁၉၉၉-ခုနှစ်", "၂၀၀၀-ခုနှစ်", "၂၀၀၁-ခုနှစ်", "၂၀၀၂-ခုနှစ်", "၂၀၀၃-ခုနှစ်", "၂၀၀၄-ခုနှစ်", "၂၀၀၅-ခုနှစ်", "၂၀၀၆-ခုနှစ်", "၂၀၀၇-ခုနှစ်", "၂၀၀၈-ခုနှစ်", "၂၀၀၉-ခုနှစ်", "၂၀၁၀-ခုနှစ်", "၂၀၁၁-ခုနှစ်", "၂၀၁၂-ခုနှစ်", "၂၀၁၃-ခုနှစ်", "၂၀၁၄-ခုနှစ်", "၂၀၁၅-ခုနှစ်", "၂၀၁၆-ခုနှစ်", "၂၀၁၇-ခုနှစ်", "၂၀၁၈-ခုနှစ်", "၂၀၂၁-ခုနှစ်", "၂၀၂၂-ခုနှစ်", "၂၀၂၃-ခုနှစ်", "၂၀၂၄-ခုနှစ်", "၂၀၂၅-ခုနှစ်", "၂၀၂၆-ခုနှစ်"];
+const PAST_YEARS = ["၁၉၇၂-ခုနှစ်", "၁၉၇၅-ခုနှစ်", "၁၉၇၆-ခုနှစ်", "၁၉၇၇-ခုနှစ်", "၁၉၇၈-ခုနှစ်", "၁၉၇၉-ခုနှစ်", "၁၉၈၀-ခုနှစ်", "၁၉၈၁-ခုနှစ်", "၁၉၈၂-ခုနှစ်", "၁၉၈၃-ခုနှစ်", "၁၉၈၄-ခုနှစ်", "၁၉၈၅-ခုနှစ်", "၁၉၈၆-ခုနှစ်", "၁၉၈၇-ခုနှစ်", "၁၉၈၈-ခုနှစ်", "၁၉၈၉-ခုနှစ်", "၁၉၉၀-ခုနှစ်", "၁၉၉၁-ခုနှစ်", "၁၉၉၂-ခုနှစ်", "၁၉၉၃-ခုနှစ်", "၁၉၉၄-ခုနှစ်", "၁၉၉၅-ခုနှစ်", "၁၉၉၆-ခုနှစ်", "၁၉၉၇-ခုနှစ်", "၁၉၉၈-ခုနှစ်", "၁၉၉၉-ခုနှစ်", "၂၀၀၀-ခုနှစ်", "၂၀၀၁-ခုနှစ်", "၂၀၀၂-ခုနှစ်", "၂၀၀၃-ခုနှစ်", "၂၀၀၄-ခုနှစ်", "၂၀၀၅-ခုနှစ်", "၂၀၀၆-ခုနှစ်", "၂၀၀၇-ခုနှစ်", "၂၀၀၈-ခုနှစ်", "၂၀၀၉-ခုနှစ်", "၂၀၁၀-ခုနှစ်", "၂၀၁၁-ခုနှစ်", "၂၀၁၂-ခုနှစ်", "၂၀၁၃-ခုနှစ်", "၂၀၁၄-ခုနှစ်", "၂၀၁၅-ခုနှစ်", "၂၀၁၆-ခုနှစ်", "၂၀၁၇-ခုနှစ်", "၂၀၁၈-ခုနှစ်", "၂၀၁၉-ခုနှစ်", "၂၀၂၁-ခုနှစ်", "၂၀၂၂-ခုနှစ်", "၂၀၂၃-ခုနှစ်", "၂၀၂၄-ခုနှစ်", "၂၀၂၅-ခုနှစ်", "၂၀၂၆-ခုနှစ်"];
 // ၁၉၇၂–၁၉၈၈ မေးခွန်းများတွင် အဖြေမပါရှိကြောင်းကို ဒေတာအဆင့်၌ ရှင်းလင်းစွာ မှတ်သားထားသည်။
 const PAST_NO_ANSWER_NOTE = "မူရင်းရင်းမြစ်တွင် မေးခွန်းသာ ပါရှိပြီး အဖြေ မပါရှိသေးပါ။";
 PAST_EXAMS.forEach(item => {
@@ -898,7 +898,7 @@ PAST_EXAMS.forEach(item => {
   }
 });
 
-const PAST_STATE = { level: "l1", sec: "all", year: "all", era: "all", q: "", hideAns: false, savedOnly: false };
+const PAST_STATE = { level: "l1", sec: "all", year: "all", era: "all", source: "all", q: "", hideAns: false, savedOnly: false };
 
 function escPastHtml(s) {
   return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -915,13 +915,14 @@ function filterPastCards() {
     if (PAST_STATE.level !== "all" && item.level !== PAST_STATE.level) return false;
     if (PAST_STATE.sec !== "all" && item.sec !== PAST_STATE.sec) return false;
     if (PAST_STATE.year !== "all" && item.year !== PAST_STATE.year) return false;
+    if (PAST_STATE.source !== "all" && (item.source || "official") !== PAST_STATE.source) return false;
     if (PAST_STATE.savedOnly && !(PAST_TRACK[pastQuestionKey(item)] || {}).saved) return false;
     if (PAST_STATE.era !== "all") {
       const yn = pastYearNum(item.year);
       if (PAST_STATE.era === "1972-1988" && (yn < 1972 || yn > 1988)) return false;
       if (PAST_STATE.era === "1989-2010" && (yn < 1989 || yn > 2010)) return false;
       if (PAST_STATE.era === "2011-2018" && (yn < 2011 || yn > 2018)) return false;
-      if (PAST_STATE.era === "2021-2026" && (yn < 2021 || yn > 2026)) return false;
+      if (PAST_STATE.era === "2019-2026" && (yn < 2019 || yn > 2026)) return false;
     }
     if (kw && !(item.q + " " + item.a + " " + item.year + " " + item.secName + " " + (item.levelName || "")).toLowerCase().includes(kw)) return false;
     return true;
@@ -943,6 +944,7 @@ function renderPastListHtml() {
       out += `<div style="margin:14px 0 8px;padding:6px 12px;border-left:4px solid var(--acc, #6d4aff);font-weight:700;font-size:0.98rem;opacity:0.95">${escPastHtml(lvlTag + item.secName)} — ${escPastHtml(item.year)}</div>`;
     }
     out += `<div class="box" style="margin-bottom:10px">` +
+      `<div style="display:flex;justify-content:flex-end;margin-bottom:4px"><span style="font-size:0.72rem;padding:2px 8px;border-radius:999px;font-weight:600;background:${(item.source || "official") === "official" ? "rgba(22,163,74,0.12)" : "rgba(217,119,6,0.14)"};color:${(item.source || "official") === "official" ? "#15803d" : "#b45309"}">${(item.source || "official") === "official" ? "အစိုးရစာမေးပွဲ" : "စံပြ/အခြားမေးခွန်း"}</span></div>` +
       `<div style="font-weight:700;line-height:1.75;margin-bottom:8px;padding:8px 10px;border-radius:8px;background:var(--tint, rgba(120,100,255,0.08))">${escPastHtml(item.q)}</div>` +
       (!item.answerAvailable
         ? `<div class="past-no-answer" role="note">ℹ️ ${PAST_NO_ANSWER_NOTE}</div>`
@@ -1350,7 +1352,7 @@ function renderMediaListHtml() {
   const list = all.filter(it => {
     if ((it.speaker || "အခြား") !== MEDIA_STATE.speaker) return false;
     if (MEDIA_STATE.type !== "all") {
-      if (MEDIA_STATE.type === "mp4") { if (it.type !== "mp4" && it.type !== "youtube" && it.type !== "facebook" && it.type !== "tiktok") return false; }
+      if (MEDIA_STATE.type === "mp4") { if (it.type !== "mp4" && it.type !== "youtube" && it.type !== "facebook") return false; }
       else if (it.type !== MEDIA_STATE.type) return false;
     }
     if (MEDIA_STATE.course !== "all" && it.course && it.course !== MEDIA_STATE.course) return false;
@@ -1364,19 +1366,16 @@ function renderMediaListHtml() {
   return list.map(it => {
     const isAct = MEDIA_STATE.activeId === it.id;
     const ytId = getYoutubeId(it.url);
-    const tikTokId = getTikTokVideoId(it.url);
     const isYt = Boolean(ytId) || it.type === "youtube";
     const isFb = isFacebookVideoUrl(it.url) || it.type === "facebook";
-    const isTikTok = isTikTokUrl(it.url) || it.type === "tiktok";
-    const isSocial = isSocialLinkUrl(it.url) || it.type === "link" || (isTikTok && !tikTokId);
-    const isVideo = it.type === "mp4" || isYt || isFb || (isTikTok && Boolean(tikTokId));
+    const isVideo = it.type === "mp4" || isYt || isFb;
     const isCustom = it.course === "custom" || Boolean(it.shared);
-    const badge = isYt ? "▶️ YouTube ဗီဒီယို" : (isFb ? "📘 Facebook ဗီဒီယို" : (isTikTok ? "🎵 TikTok ဗီဒီယို" : (isSocial ? "🔗 Telegram / Viber လင့်" : (isVideo ? "🎬 MP4 ဗီဒီယို" : "🎧 MP3 အသံဖိုင်"))));
+    const badge = isYt ? "▶️ YouTube ဗီဒီယို" : (isFb ? "📘 Facebook ဗီဒီယို" : (isVideo ? "🎬 MP4 ဗီဒီယို" : "🎧 MP3 အသံဖိုင်"));
     const safeMediaName = String(it.title || "Dhamma").replace(/[\\/:*?"<>|]/g, "_").trim() || "Dhamma";
     const downloadExt = isVideo ? "mp4" : "mp3";
     const dlHref = (!isYt && !isFb && /^https?:/i.test(it.url)) ? getMediaDownloadHref(it.url) : "";
     const downloadLink = dlHref ? `<a class="chip" href="${escMedia(dlHref)}" download="${escMedia(safeMediaName)}.${downloadExt}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;white-space:nowrap">⬇ ${isVideo ? "MP4" : "MP3"} ဒေါင်းလုဒ်</a>` : "";
-    const extLink = /^(?:https?:|viber:|tg:)/i.test(it.url) ? `<a class="chip" href="${escMedia(it.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;white-space:nowrap">🔗 ${isYt ? "YouTube တွင်ဖွင့်" : (isFb ? "Facebook တွင်ဖွင့်" : "လင့်ဖွင့်")}</a>` : "";
+    const extLink = /^https?:/i.test(it.url) ? `<a class="chip" href="${escMedia(it.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;white-space:nowrap">🔗 ${isYt ? "YouTube တွင်ဖွင့်" : (isFb ? "Facebook တွင်ဖွင့်" : "လင့်ဖွင့်")}</a>` : "";
     const delBtn = isCustom
       ? `<button type="button" class="chip ${MEDIA_STATE.delConfirmId === it.id ? "on" : ""}" data-mdel="${escMedia(it.id)}" style="white-space:nowrap">${MEDIA_STATE.delConfirmId === it.id ? "✓ ဖျက်ရန်သေချာ" : "🗑️"}</button>`
       : "";
@@ -1386,14 +1385,10 @@ function renderMediaListHtml() {
           ? `<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;background:#000"><iframe src="https://www.youtube.com/embed/${escMedia(ytId)}?rel=0" title="${escMedia(it.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe></div>`
           : isFb
           ? `<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;background:#000"><iframe src="${escMedia(getFacebookVideoEmbedUrl(it.url))}" title="${escMedia(it.title)}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe></div>`
-          : isTikTok && tikTokId
-          ? `<div style="position:relative;padding-bottom:125%;height:0;overflow:hidden;border-radius:10px;background:#000;max-width:420px;margin:auto"><iframe src="https://www.tiktok.com/player/v1/${escMedia(tikTokId)}" title="${escMedia(it.title)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe></div>`
-          : isSocial
-          ? `<div class="sub" style="padding:12px">ဤ Telegram / Viber လင့်ကို အောက်ပါ “လင့်ဖွင့်” ခလုတ်မှ အက်ပ် သို့မဟုတ် Browser တွင် ဖွင့်နိုင်ပါသည်။</div>`
           : isVideo
           ? `<video id="mediaPlayerEl" controls playsinline preload="metadata" src="${escMedia(it.url)}" style="width:100%;max-height:360px;border-radius:10px;background:#000"></video>`
           : `<audio id="mediaPlayerEl" controls preload="metadata" src="${escMedia(it.url)}" style="width:100%;margin-top:4px"></audio>`) +
-        ((isYt || isFb || (isTikTok && tikTokId) || isSocial) ? "" : `<div id="mediaErrMsg" style="display:none;margin-top:8px;font-size:0.85rem;color:#c0392b;line-height:1.5">⚠️ ဤ Player အတွင်း တိုက်ရိုက်ဖွင့်၍မရပါက “🔗 လင့်ဖွင့်” ခလုတ်ကို နှိပ်၍ Browser Tab အသစ်ဖြင့် ကြည့်ရှု/Download ပြုလုပ်နိုင်ပါသည် (သို့မဟုတ် စက်ထဲမှ ဖိုင်ကို ရွေးဖွင့်နိုင်ပါသည်)။</div>`) +
+        ((isYt || isFb) ? "" : `<div id="mediaErrMsg" style="display:none;margin-top:8px;font-size:0.85rem;color:#c0392b;line-height:1.5">⚠️ ဤ Player အတွင်း တိုက်ရိုက်ဖွင့်၍မရပါက “🔗 လင့်ဖွင့်” ခလုတ်ကို နှိပ်၍ Browser Tab အသစ်ဖြင့် ကြည့်ရှု/Download ပြုလုပ်နိုင်ပါသည် (သို့မဟုတ် စက်ထဲမှ ဖိုင်ကို ရွေးဖွင့်နိုင်ပါသည်)။</div>`) +
       `</div>`
     ) : "";
     return `<div class="box" style="border-color:${isAct ? "var(--ac)" : "var(--ln)"};border-width:${isAct ? "1.5px" : "1px"};margin-bottom:10px">` +
@@ -1460,8 +1455,7 @@ function mediaHome() {
     const sp = x.speaker || "အခြား";
     if (!spMap.has(sp)) spMap.set(sp, { mp3: 0, mp4: 0 });
     const stObj = spMap.get(sp);
-    if (x.type === "mp4" || x.type === "youtube" || x.type === "facebook" || x.type === "tiktok") stObj.mp4++;
-    else if (x.type === "link") stObj.link = (stObj.link || 0) + 1;
+    if (x.type === "mp4" || x.type === "youtube" || x.type === "facebook") stObj.mp4++;
     else stObj.mp3++;
   });
   const speakers = [...spMap.entries()];
@@ -1473,7 +1467,7 @@ function mediaHome() {
       `<div style="font-weight:700;font-size:0.9rem;margin-bottom:8px">➕ အသံ / ဗီဒီယို လင့်အသစ် ထည့်သွင်းရန်</div>` +
       `<input id="mediaNewSpeaker" type="text" value="${escMedia(defaultSp)}" placeholder="ဆရာ / ဆရာတော် အမည် (ဥပမာ - ဆရာတော် ဦး...)" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:6px">` +
       `<input id="mediaNewTitle" type="text" placeholder="တရားခေါင်းစဉ်" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:6px">` +
-      `<input id="mediaNewUrl" type="url" placeholder="YouTube / Facebook / TikTok / Telegram / Viber / MP3 / MP4 လင့် ထည့်ရန်" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:6px">` +
+      `<input id="mediaNewUrl" type="url" placeholder="YouTube / Facebook / MP3 / MP4 လင့် (https://youtu.be/... သို့မဟုတ် Facebook Video လင့်)" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font-size:0.92rem;margin-bottom:6px">` +
       `<div style="margin-bottom:8px;font-size:0.85rem"><b>MP၃ ဖိုင် Upload တင်ရန် (၉၅MB အောက်):</b><br><input id="mediaArchiveFile" type="file" accept="audio/mpeg,.mp3" style="margin-top:4px;max-width:100%"></div>` +
       (MEDIA_STATE.addErr ? `<div style="color:#c0392b;font-size:0.84rem;margin-bottom:6px">${escMedia(MEDIA_STATE.addErr)}</div>` : "") +
       `<div style="display:flex;gap:6px;flex-wrap:wrap">` +
@@ -1488,7 +1482,6 @@ function mediaHome() {
       const badges = [];
       if (cnt.mp4 > 0) badges.push(`🎬 ${bm(cnt.mp4)}`);
       if (cnt.mp3 > 0) badges.push(`🎧 ${bm(cnt.mp3)}`);
-      if (cnt.link > 0) badges.push(`🔗 ${bm(cnt.link)}`);
       return `<button type="button" class="box" data-mspeaker="${escMedia(sp)}" style="width:100%;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;padding:14px 16px;background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:12px">` +
         `<span style="font-weight:700;font-size:1rem;line-height:1.5">🎙️ ${escMedia(sp)}</span>` +
         `<span class="chip on" style="pointer-events:none;white-space:nowrap">${badges.join(" · ")}</span>` +
@@ -1521,22 +1514,20 @@ function mediaHome() {
     if (c > 0) secs.push([k, lbl, c]);
   });
   const mp3Count = coursePool.filter(x => x.type === "mp3").length;
-  const mp4Count = coursePool.filter(x => x.type === "mp4" || x.type === "youtube" || x.type === "facebook" || x.type === "tiktok").length;
-  const linkCount = coursePool.filter(x => x.type === "link").length;
+  const mp4Count = coursePool.filter(x => x.type === "mp4" || x.type === "youtube").length;
 
   let h = `<div class="box subject-selector-box">` +
     `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">` +
       `<button type="button" class="chip" data-mspeaker="">← ဆရာ / ဆရာတော်များ စာရင်းသို့</button>` +
-      `<span style="font-size:0.86rem;opacity:0.8">🎬 ${bm(spPool.filter(x => x.type === "mp4" || x.type === "youtube" || x.type === "facebook" || x.type === "tiktok").length)} · 🎧 ${bm(spPool.filter(x => x.type === "mp3").length)}</span>` +
+      `<span style="font-size:0.86rem;opacity:0.8">🎬 ${bm(spPool.filter(x => x.type === "mp4" || x.type === "youtube").length)} · 🎧 ${bm(spPool.filter(x => x.type === "mp3").length)}</span>` +
     `</div>` +
     `<h3>🎙️ ${escMedia(MEDIA_STATE.speaker)}</h3>` +
     (courses.length > 1 ? `<div class="chips" style="margin:10px 0 8px">${courses.map(([k, lbl, cnt]) => `<button class="chip ${MEDIA_STATE.course === k ? "on" : ""}" data-mcourse="${escMedia(k)}">${escMedia(lbl)}<i>${bm(cnt)}</i></button>`).join("")}</div>` : `<div style="height:8px"></div>`) +
     (secs.length > 1 ? `<div class="chips" style="margin-bottom:8px">${secs.map(([k, lbl, cnt]) => `<button class="chip ${MEDIA_STATE.sec === k ? "on" : ""}" data-msec="${k}">${lbl}<i>${bm(cnt)}</i></button>`).join("")}</div>` : "") +
-    ((mp3Count > 0 && mp4Count > 0) || linkCount > 0 ? `<div class="chips" style="margin-bottom:10px">` +
+    ((mp3Count > 0 && mp4Count > 0) ? `<div class="chips" style="margin-bottom:10px">` +
       `<button class="chip ${MEDIA_STATE.type === "all" ? "on" : ""}" data-mtype="all">အားလုံး<i>${bm(coursePool.length)}</i></button>` +
-      (mp3Count > 0 ? `<button class="chip ${MEDIA_STATE.type === "mp3" ? "on" : ""}" data-mtype="mp3">MP3<i>${bm(mp3Count)}</i></button>` : "") +
-      (mp4Count > 0 ? `<button class="chip ${MEDIA_STATE.type === "mp4" ? "on" : ""}" data-mtype="mp4">MP4 / Video<i>${bm(mp4Count)}</i></button>` : "") +
-      (linkCount > 0 ? `<button class="chip ${MEDIA_STATE.type === "link" ? "on" : ""}" data-mtype="link">Social Links<i>${bm(linkCount)}</i></button>` : "") +
+      `<button class="chip ${MEDIA_STATE.type === "mp3" ? "on" : ""}" data-mtype="mp3">MP3<i>${bm(mp3Count)}</i></button>` +
+      `<button class="chip ${MEDIA_STATE.type === "mp4" ? "on" : ""}" data-mtype="mp4">MP4<i>${bm(mp4Count)}</i></button>` +
     `</div>` : "") +
     `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">` +
       `<input id="mediaSearch" type="text" value="${escMedia(MEDIA_STATE.q)}" placeholder="ခေါင်းစဉ် သို့မဟုတ် အပိုင်း ရှာရန်..." style="flex:1;min-width:180px;padding:9px 12px;border-radius:10px;border:1px solid var(--ln, #ccc);background:var(--bg, #fff);color:inherit;font-size:0.95rem">` +
@@ -1582,7 +1573,7 @@ function pastHome() {
   const eraQLabel = PAST_STATE.level === "l2" ? "၁၉၇၆–၁၉၈၈ (မေးခွန်း)" : "၁၉၇၂–၁၉၈၈ (မေးခွန်း)";
   const eras = [
     ["all", "ခုနှစ်အားလုံး"],
-    ["2021-2026", "၂၀၂၁–၂၀၂၆"],
+    ["2019-2026", "၂၀၁၉–၂၀၂၆"],
     ["2011-2018", "၂၀၁၁–၂၀၁၈"],
     ["1989-2010", "၁၉၈၉–၂၀၁၀ (အဖြေစုံ)"],
     ["1972-1988", eraQLabel]
@@ -1595,10 +1586,10 @@ function pastHome() {
     ? "အဘိဓမ္မာ (တတိယအဆင့်) — သမုစ္စည်း၊ ပစ္စည်း၊ ကမ္မဋ္ဌာန်း မေးခွန်းနှင့် စံပြအဖြေများ"
     : "အဘိဓမ္မာ (ပထမ + ဒုတိယ + တတိယအဆင့်) — မေးခွန်းနှင့် စံပြအဖြေများ";
   const subText = PAST_STATE.level === "l2"
-    ? "ဓမ္မဗျူဟာ သာသနမာမကအဖွဲ့ (၁၉၇၆–၂၀၁၈ ခုနှစ် စုံလင်စွာ)"
+    ? "ဓမ္မဗျူဟာ သာသနမာမကအဖွဲ့ (၁၉၇၆–၂၀၂၆ ခုနှစ်)"
     : PAST_STATE.level === "l3"
-    ? "သမုစ္စည်းပိုင်း၊ ပစ္စည်းပိုင်း၊ ကမ္မဋ္ဌာန်းပိုင်း စံပြမေးခွန်း-အဖြေများ (၁၉၇၇–၂၀၁၈ စာအုပ်အပြည့်အစုံကို PDF စာအုပ်ကဏ္ဍတွင် ဖတ်ရှုနိုင်ပါသည်)"
-    : "ဓမ္မဗျူဟာ သာသနမာမကအဖွဲ့ (ပထမ/ဒုတိယအဆင့် စုံလင်စွာ + တတိယအဆင့် စံပြမေးခွန်းများ)";
+    ? "သမုစ္စည်းပိုင်း၊ ပစ္စည်းပိုင်း၊ ကမ္မဋ္ဌာန်းပိုင်း စံပြမေးခွန်းနှင့် ၂၀၂၂–၂၀၂၆ ခုနှစ် မေးခွန်း-အဖြေများ (၁၉၇၇–၂၀၁၈ စာအုပ်အပြည့်အစုံကို PDF စာအုပ်ကဏ္ဍတွင် ဖတ်ရှုနိုင်ပါသည်)"
+    : "အစိုးရစာမေးပွဲ မေးခွန်းဟောင်းများ (၁၉၇၂–၂၀၂၆၊ ဦးခိုင်ထူး မေး+ဖြေ အပါအဝင်) နှင့် စံပြမေးခွန်းများ";
   const yearsForLevel = [...new Set(levelPool.map(x => x.year))].sort((a, b) => pastYearNum(a) - pastYearNum(b));
 
   let h = `<div class="box subject-selector-box">` +
@@ -1608,6 +1599,11 @@ function pastHome() {
     `<div class="chips">${secs.map(([id, lbl, cnt]) => `<button class="chip ${PAST_STATE.sec === id ? "on" : ""}" data-psec="${id}">${lbl}<i>${bm(cnt)}</i></button>`).join("")}</div>` +
     `<div class="chips" style="margin-top:8px">${eras.map(([id, lbl]) => `<button class="chip ${PAST_STATE.era === id ? "on" : ""}" data-pera="${id}">${lbl}</button>`).join("")}` +
     `<button class="chip ${PAST_STATE.hideAns ? "on" : ""}" data-phide="1">${PAST_STATE.hideAns ? "အဖြေအားလုံး ပြမည်" : "အဖြေဝှက်၍ ကျက်မည်"}</button></div>` +
+    `<div class="chips" style="margin-top:8px">` +
+    `<button class="chip ${PAST_STATE.source === "all" ? "on" : ""}" data-psource="all">အရင်းအမြစ်အားလုံး<i>${bm(levelPool.length)}</i></button>` +
+    `<button class="chip ${PAST_STATE.source === "official" ? "on" : ""}" data-psource="official">အစိုးရစာမေးပွဲ<i>${bm(levelPool.filter(x => (x.source || "official") === "official").length)}</i></button>` +
+    `<button class="chip ${PAST_STATE.source === "practice" ? "on" : ""}" data-psource="practice">စံပြ/အခြားမေးခွန်း<i>${bm(levelPool.filter(x => x.source === "practice").length)}</i></button>` +
+    `</div>` +
     `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">` +
     `<select id="pastYearSelect" style="padding:9px 10px;border-radius:10px;border:1px solid var(--ln, #ccc);background:var(--bg, #fff);color:inherit;font-size:0.93rem;min-width:155px">` +
     `<option value="all" ${PAST_STATE.year === "all" ? "selected" : ""}>နှစ်အလိုက် ရွေးရန် (အားလုံး)</option>` +
@@ -2564,7 +2560,7 @@ $("app").onclick = e => {
       });
       return;
     }
-    if (!url || (!/^https?:\/\//i.test(url) && !/^(?:viber|tg):\/\//i.test(url))) {
+    if (!url || !/^https?:\/\//i.test(url)) {
       PDF_STATE.addErr = "PDF လင့် ထည့်ပါ (သို့မဟုတ်) PDF ဖိုင် ရွေးချယ်ပါ";
       render();
       return;
@@ -2742,17 +2738,15 @@ $("app").onclick = e => {
       });
       return;
     }
-    if (!url || (!/^https?:\/\//i.test(url) && !/^(?:viber|tg):\/\//i.test(url))) {
+    if (!url || !/^https?:\/\//i.test(url)) {
       MEDIA_STATE.addErr = "YouTube / Facebook / MP3 / MP4 လင့် ထည့်ပါ (သို့မဟုတ်) MP3 ဖိုင် ရွေးချယ်ပါ";
       render();
       return;
     }
     const isYt = Boolean(getYoutubeId(url));
     const isFb = isFacebookVideoUrl(url);
-    const isTikTok = isTikTokUrl(url);
-    const isSocial = isSocialLinkUrl(url);
     const isVid = /\.mp4(?:[?#]|$)/i.test(url);
-    const mType = isYt ? "youtube" : (isFb ? "facebook" : (isTikTok ? "tiktok" : (isSocial ? "link" : (isVid ? "mp4" : "mp3"))));
+    const mType = isYt ? "youtube" : (isFb ? "facebook" : (isVid ? "mp4" : "mp3"));
     if (shareAll && typeof postSharedLink === "function") {
       b.disabled = true;
       b.textContent = "သိမ်းနေသည်...";
@@ -2843,6 +2837,7 @@ $("app").onclick = e => {
   if (b.dataset.psec !== undefined) { PAST_STATE.sec = b.dataset.psec; render(); return; }
   if (b.dataset.pyear !== undefined) { PAST_STATE.year = b.dataset.pyear; render(); return; }
   if (b.dataset.pera !== undefined) { PAST_STATE.era = b.dataset.pera; PAST_STATE.year = "all"; render(); return; }
+  if (b.dataset.psource !== undefined) { PAST_STATE.source = b.dataset.psource; PAST_STATE.year = "all"; render(); return; }
   if (b.dataset.phide !== undefined) { PAST_STATE.hideAns = !PAST_STATE.hideAns; render(); return; }
   if (b.dataset.fs) {
     FSize = Math.min(26, Math.max(12, FSize + (b.dataset.fs === "+" ? 2 : -2)));

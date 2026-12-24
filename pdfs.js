@@ -1,5 +1,3 @@
-// Editable content data. Preserve the existing object field names.
-
 const PDF_LIST = [
   {
     "id": "pdf1",

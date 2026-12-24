@@ -286,22 +286,6 @@ function getFacebookVideoEmbedUrl(url) {
   return "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(String(url || "").trim()) + "&show_text=0";
 }
 
-function getTikTokVideoId(url) {
-  try { const u = new URL(String(url || "").trim()); const m = u.pathname.match(/\/@[^/]+\/video\/(\d+)/i); return m ? m[1] : ""; }
-  catch (_) { return ""; }
-}
-function isTikTokUrl(url) {
-  try { const h = new URL(String(url || "").trim()).hostname.toLowerCase().replace(/^www\./, ""); return h === "tiktok.com" || h.endsWith(".tiktok.com") || h === "vm.tiktok.com"; }
-  catch (_) { return false; }
-}
-function isSocialLinkUrl(url) {
-  const value = String(url || "").trim();
-  if (/^(?:viber|tg):\/\//i.test(value)) return true;
-  try { const h = new URL(value).hostname.toLowerCase().replace(/^www\./, "").replace(/^m\./, ""); return h === "t.me" || h.endsWith(".t.me") || h === "telegram.me" || h.endsWith(".telegram.me") || h === "viber.com" || h.endsWith(".viber.com"); }
-  catch (_) { return false; }
-}
-
-
 function getUploadArchiveEndpoint() {
   const base = (API_CONFIG && API_CONFIG.aiProxyUrl) ? API_CONFIG.aiProxyUrl.replace(/\/ask-ai\/?$/, "") : "";
   return base ? `${base}/upload-archive` : "";
@@ -876,6 +860,13 @@ function aiHome() {
   <div id="aiSources" class="note" style="margin-top: 6px;"></div>
   ${recentHtml}
   <div class="note">အက်ပ်အတွင်းရှိ အဘိဓမ္မာဒေတာမှ ချက်ချင်းရှာဖွေပြသပြီး AI မှ ထပ်ဆင့်ရှင်းလင်းပေးပါသည်။</div>
+  <div class="note" style="margin-top:12px; padding:10px 12px; border:1px solid var(--line, rgba(128,128,128,.25)); border-radius:10px; line-height:1.65;">
+    <div style="font-weight:700; margin-bottom:4px;">📖 AI အသုံးပြုနည်းနှင့် မေးခွန်းမေးမြန်းရန် အကြံပြုချက်များ</div>
+    <div>• <b>အကျယ်အသေးစိတ် သိလိုလျှင်:</b> ခေါင်းစဉ်ကို တိုက်ရိုက်ရိုက်မေးရုံဖြင့် ပါဠိ/အနက်၊ သင်္ဂြိုဟ်ရေတွက်ပုံ၊ ဥပမာနှင့် အနှစ်ချုပ်တို့ပါ ဖြေကြားပေးပါသည်။ ပိုမိုအသေးစိတ်လိုလျှင် <i>“ဥပမာနှင့်တကွ အကျယ်ရှင်းပြပါ”</i> ဟု ထည့်မေးနိုင်ပါသည်။</div>
+    <div>• <b>နှိုင်းယှဉ်လေ့လာလိုလျှင်:</b> <i>“သောမနဿနှင့် သုခ ခြားနားချက်ကို ဇယားဖြင့် နှိုင်းယှဉ်ပြပါ”</i> ကဲ့သို့ မေးနိုင်ပါသည်။</div>
+    <div>• <b>စာမေးပွဲအတွက် ပြင်ဆင်လိုလျှင်:</b> <i>“ပထမဆင့် စာမေးပွဲအဖြေပုံစံဖြင့် တိတိကျကျ ရေးပြပါ”</i> ဟု မေးနိုင်ပါသည်။</div>
+    <div>• <b>အတိုချုံးသိလိုလျှင်:</b> မေးခွန်းအဆုံးတွင် <i>“အကျဉ်းချုပ် ၃ ချက်ဖြင့် ဖြေပါ”</i> ဟု ထည့်မေးနိုင်ပါသည်။</div>
+  </div>
 </div>`;
 }
 
@@ -984,7 +975,7 @@ async function handleAiAsk(button) {
       ""
     );
     saveAiHistory(question, { ...result, reply: cleanedReply });
-    output.innerText = "🤖 AI ရှင်းလင်းချက်\n" + cleanedReply;
+    output.innerText = "🤖 AI ရှင်းလင်းချက်\n" + cleanedReply.replace(/\*\*/g, "").replace(/^#{1,6}\s*/gm, "");
     renderAiSources(result.sources, result.searchQueries);
   } catch (error) {
     if (localHits.length) {
