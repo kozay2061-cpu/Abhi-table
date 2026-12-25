@@ -627,3 +627,16 @@ textarea.fm{min-height:120px;resize:vertical;line-height:1.7}
 .past-no-answer{margin-top:8px;padding:9px 11px;border:1px dashed var(--gold);border-radius:10px;background:var(--tint);color:var(--mu);font-size:.86rem;line-height:1.7}
 .past-question-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:9px;border-top:1px solid var(--ln)}
 .past-progress-box .row2{margin-top:0}
+
+/* ဘောင်များ မျက်စိမကြောင်စေရန် */
+.chip,.dict-chip{border:1px solid rgba(135,135,160,.38);box-shadow:none}
+.chip.on{border-color:var(--gold)}
+.box{border:1px solid rgba(135,135,160,.28);box-shadow:0 4px 14px rgba(0,0,0,.22)}
+
+/* အရောင်ရွေးခလုတ် */
+#clrBtn{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9999;width:46px;height:46px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);font-size:22px;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+#clrPanel{position:fixed;left:12px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:9999;width:230px;padding:14px;border-radius:14px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+#clrPanel[hidden]{display:none}
+#clrPanel label{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#clrPanel input{width:56px;height:34px;border:0;background:none}
+#clrPanel button{width:100%;padding:7px;border-radius:10px;border:1px solid var(--ln);background:var(--tint);color:var(--ink)}
