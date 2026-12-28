@@ -1154,9 +1154,14 @@ function renderPdfListHtml() {
       ? `<button type="button" class="chip ${PDF_STATE.delConfirmId === it.id ? "on" : ""}" data-pdfdel="${escMedia(it.id)}" style="white-space:nowrap">${PDF_STATE.delConfirmId === it.id ? "✓ ဖျက်ရန်သေချာ" : "🗑️"}</button>`
       : "";
     const inlineReader = isAct ? renderPdfViewerBox(it, false) : "";
+    // မျက်နှာဖုံး: it.cover ရှိလျှင် သုံး၊ မရှိလျှင် Google Drive thumbnail
+    const driveId = (String(it.url).match(/drive\.google\.com\/file\/d\/([\w-]+)/) || [])[1];
+    const coverSrc = it.cover || (driveId ? `https://drive.google.com/thumbnail?id=${driveId}&sz=w300` : `covers/${encodeURIComponent(it.id)}.jpg`);
+    const coverImg = coverSrc ? `<img src="${escMedia(coverSrc)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" style="width:90px;height:auto;align-self:flex-start;border-radius:6px;border:1px solid var(--ln)">` : "";
     return `<div class="box" style="border-color:${isAct ? "var(--ac)" : "var(--ln)"};border-width:${isAct ? "1.5px" : "1px"};margin-bottom:10px">` +
       `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">` +
-        `<div style="flex:1;min-width:200px">` +
+        coverImg +
+        `<div style="flex:1;min-width:160px">` +
           `<div style="font-size:0.82rem;opacity:0.78;margin-bottom:4px">📕 PDF စာအုပ် · ${escMedia(it.cat)}</div>` +
           `<div style="font-weight:700;font-size:1rem;margin-bottom:4px;line-height:1.6">${escMedia(it.title)}</div>` +
           (it.speaker ? `<div style="font-size:0.86rem;opacity:0.85;margin-bottom:4px">ရေးသား/ပို့ချသူ — ${escMedia(it.speaker)}</div>` : "") +
@@ -1382,7 +1387,7 @@ function renderMediaListHtml() {
     const inlinePlayer = isAct ? (
       `<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)">` +
         (isYt && ytId
-          ? `<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;background:#000"><iframe src="https://www.youtube.com/embed/${escMedia(ytId)}?rel=0" title="${escMedia(it.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe></div>`
+          ? `<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;background:#000"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/${escMedia(ytId)}?rel=0" title="${escMedia(it.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe></div>`
           : isFb
           ? `<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;background:#000"><iframe src="${escMedia(getFacebookVideoEmbedUrl(it.url))}" title="${escMedia(it.title)}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe></div>`
           : isVideo
@@ -1410,6 +1415,9 @@ function renderMediaListHtml() {
 }
 
 const MEDIA_COURSE_LABELS = {
+  "wayama-fb-l1": "အရှင်ဝါယာမသာရ အဘိဓမ္မာ ပထမဆင့်",
+  "wayama-fb-l2": "အရှင်ဝါယာမသာရ အဘိဓမ္မာ ဒုတိယဆင့်",
+  "wayama-fb-l3": "အရှင်ဝါယာမသာရ အဘိဓမ္မာ တတိယဆင့်",
   "vid-2018-l1": "အဘိဓမ္မာ (ရိုးရိုး) ပထမဆင့်သင်တန်း (၂၀၁၈)",
   "vid-2018-l1-gq": "အဘိဓမ္မာ (ရိုးရိုး) ပထမဆင့် (၂၀၁၈) (Good Quality)",
   "vid-2018-rev": "အဘိဓမ္မာ (ရိုးရိုး) အနီးကပ်သင်တန်း (၂၀၁၈)",
@@ -1514,12 +1522,12 @@ function mediaHome() {
     if (c > 0) secs.push([k, lbl, c]);
   });
   const mp3Count = coursePool.filter(x => x.type === "mp3").length;
-  const mp4Count = coursePool.filter(x => x.type === "mp4" || x.type === "youtube").length;
+  const mp4Count = coursePool.filter(x => x.type === "mp4" || x.type === "youtube" || x.type === "facebook").length;
 
   let h = `<div class="box subject-selector-box">` +
     `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">` +
       `<button type="button" class="chip" data-mspeaker="">← ဆရာ / ဆရာတော်များ စာရင်းသို့</button>` +
-      `<span style="font-size:0.86rem;opacity:0.8">🎬 ${bm(spPool.filter(x => x.type === "mp4" || x.type === "youtube").length)} · 🎧 ${bm(spPool.filter(x => x.type === "mp3").length)}</span>` +
+      `<span style="font-size:0.86rem;opacity:0.8">🎬 ${bm(spPool.filter(x => x.type === "mp4" || x.type === "youtube" || x.type === "facebook").length)} · 🎧 ${bm(spPool.filter(x => x.type === "mp3").length)}</span>` +
     `</div>` +
     `<h3>🎙️ ${escMedia(MEDIA_STATE.speaker)}</h3>` +
     (courses.length > 1 ? `<div class="chips" style="margin:10px 0 8px">${courses.map(([k, lbl, cnt]) => `<button class="chip ${MEDIA_STATE.course === k ? "on" : ""}" data-mcourse="${escMedia(k)}">${escMedia(lbl)}<i>${bm(cnt)}</i></button>`).join("")}</div>` : `<div style="height:8px"></div>`) +
@@ -2291,19 +2299,19 @@ let tab = "list", fa = "ဝေဒနာ", st = [];
 let menuOpen = false;
 
 const MAIN_MENU_ITEMS = [
+  ["media", "အသံ / ဗီဒီယို", "တရားတော်နှင့် သင်ခန်းစာများ"],
+  ["pdf", "PDF စာအုပ်", "စာအုပ်များ ဖတ်ရှုရန်"],
+  ["exp", "ရှင်းလင်းချက်", "သင်္ဂြိုဟ် ၉ ပိုင်း"],
+  ["ai", "AI မေးမြန်းရန်", "အဘိဓမ္မာ မေးခွန်းများ"],
   ["list", "စိတ်စာရင်း", "စိတ်အမျိုးအစားများ"],
   ["flt", "ခေါင်းစဉ်ဖြင့် ရှာရန်", "ဝေဒနာ၊ ဟေတု စသည်"],
   ["vithi", "ဝီထိ", "စိတ်ဖြစ်စဉ်များ"],
   ["rupa", "ရုပ် ၂၈", "ရုပ်တရားများ"],
-  ["exp", "ရှင်းလင်းချက်", "သင်္ဂြိုဟ် ၉ ပိုင်း"],
   ["tbl", "ဇယား", "အဘိဓမ္မာ အနှစ်ချုပ်ဇယား"],
-  ["ai", "AI မေးမြန်းရန်", "အဘိဓမ္မာ မေးခွန်းများ"],
-  ["gl", "အဓိပ္ပါယ်", "ပါဠိဝေါဟာရများ"],
-  ["study", "ကျက်ရန်", "Flashcard လေ့ကျင့်ခန်း"],
+  ["study", "ကျက်ရန်", "လေ့ကျင့်ခန်း"],
   ["exam", "မေးခွန်း", "စမ်းသပ်ဖြေဆိုရန်"],
   ["past", "မေးခွန်းဟောင်း", "စာမေးပွဲဟောင်းများ"],
-  ["media", "အသံ / ဗီဒီယို", "တရားတော်နှင့် သင်ခန်းစာများ"],
-  ["pdf", "PDF စာအုပ်", "စာအုပ်များ ဖတ်ရှုရန်"],
+  ["gl", "အဓိပ္ပါယ်", "ပါဠိဝေါဟာရများ"],
   ["mine", "ကိုယ်ပိုင်", "ကိုယ်ပိုင်မှတ်စုနှင့် သိမ်းဆည်းချက်"],
   ["contact", "ဆက်သွယ်ရန်", "အကြံပြုချက်နှင့် မေးမြန်းရန်"]
 ];
