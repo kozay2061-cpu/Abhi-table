@@ -1016,7 +1016,7 @@ function getAllPdfItems() {
 }
 
 function getPdfViewerUrl(url, mode) {
-  if (/^blob:/i.test(url)) return url;
+  if (/^blob:/i.test(url) || /^\.\//.test(url)) return url;
   if (mode === "gview") {
     return "https://docs.google.com/gview?embedded=true&url=" + encodeURIComponent(url);
   }

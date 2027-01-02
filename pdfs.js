@@ -2383,15 +2383,151 @@ const PDF_LIST = [
     "speaker": "မဟာစည်ဆရာတော် ဦးသောဘဏ မဟာထေရ်",
     "url": "https://dhammadownload.com/File-Library/MahasiSayadawUSobhanaMahathera/MahasiSayadaw-SatHtaThangaYadanaropening.pdf"
   },
-  {"id": "pdfwy1", "catId": "wayama", "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ", "title": "အရှင်ဝါယာမသာရ စာအုပ် (၁)", "speaker": "ဆရာတော် ဦးဝါယမသာရ", "url": "https://drive.google.com/uc?export=download&id=1uOHXYmUpz72qeFgQIvrqyjtRsRMdxPXf", "cover": "covers/Screenshot_20261228-013741~2.jpg"},
-  {"id": "pdfwy2", "catId": "wayama", "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ", "title": "အရှင်ဝါယာမသာရ စာအုပ် (၂)", "speaker": "ဆရာတော် ဦးဝါယမသာရ", "url": "https://drive.google.com/uc?export=download&id=1wgWfrj5HA3_P6jDt9d3TpUmyD4Dc9Mjo", "cover": "covers/Screenshot_20261228-013817~2.jpg"},
-  {"id": "pdfwy3", "catId": "wayama", "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ", "title": "အရှင်ဝါယာမသာရ စာအုပ် (၃)", "speaker": "ဆရာတော် ဦးဝါယမသာရ", "url": "https://drive.google.com/uc?export=download&id=1W9xJxJSkK2h1Y3plDUwuu1YsYhFenVXW", "cover": "covers/Screenshot_20261228-013853~2.jpg"},
-  {"id": "pdfwy4", "catId": "wayama", "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ", "title": "အရှင်ဝါယာမသာရ စာအုပ် (၄)", "speaker": "ဆရာတော် ဦးဝါယမသာရ", "url": "https://drive.google.com/uc?export=download&id=1lPMW4eyU8Jt3ZvgNzJhjNAgdTs1LHpq0", "cover": "covers/Screenshot_20261228-013939~2.jpg"},
-  {"id": "pdfwy5", "catId": "wayama", "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ", "title": "အရှင်ဝါယာမသာရ စာအုပ် (၅)", "speaker": "ဆရာတော် ဦးဝါယမသာရ", "url": "https://drive.google.com/uc?export=download&id=1rEYI23WvJn2bSQG9KT7Q8mSH7EHchNGS", "cover": "covers/Screenshot_20261228-014019~2.jpg"},
-  {"id": "pdfwy6", "catId": "wayama", "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ", "title": "အရှင်ဝါယာမသာရ စာအုပ် (၆)", "speaker": "ဆရာတော် ဦးဝါယမသာရ", "url": "https://drive.google.com/uc?export=download&id=1mFC_c0jUdg70CE22gG6A25SNgEjx44oi", "cover": "covers/Picsart_26-12-28_01-43-46-728~2.jpg"},
-  {"id": "pdfwy7", "catId": "wayama", "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ", "title": "အရှင်ဝါယာမသာရ စာအုပ် (၇)", "speaker": "ဆရာတော် ဦးဝါယမသာရ", "url": "https://drive.google.com/uc?export=download&id=1mz4r68-DwQbjFVXJ6NjANtZr6dfAcbEa", "cover": "covers/Picsart_26-12-28_01-44-31-565~2.jpg"},
-  {"id": "pdfwy8", "catId": "wayama", "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ", "title": "အရှင်ဝါယာမသာရ စာအုပ် (၈)", "speaker": "ဆရာတော် ဦးဝါယမသာရ", "url": "https://drive.google.com/uc?export=download&id=1A28FactElMM8sKEWtZgibaY2JdaVQ57A", "cover": "covers/Picsart_26-12-28_01-45-12-855~2.jpg"},
-  {"id": "pdfwy9", "catId": "wayama", "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ", "title": "အရှင်ဝါယာမသာရ စာအုပ် (၉)", "speaker": "ဆရာတော် ဦးဝါယမသာရ", "url": "https://drive.google.com/uc?export=download&id=1loiaMvt-pzwiLAkRq7zNr0UnfqycQOl6", "cover": "covers/Picsart_26-12-28_01-46-15-949~2.jpg"},
-  {"id": "pdfwy10", "catId": "wayama", "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ", "title": "ပဋ္ဌာန်းပစ္စယနိဒ္ဒေသ သင်တန်း (ကမ္ဘာအေး)", "speaker": "ဆရာတော် ဦးဝါယမသာရ", "url": "https://drive.google.com/uc?export=download&id=1c_M55M16Ilyu3ECzrgQEXflqNtxql1Ka", "cover": "covers/Picsart_26-12-28_01-46-40-549~2.jpg"},
-  {"id": "pdfwy11", "catId": "wayama", "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ", "title": "အရှင်ဝါယာမသာရ စာအုပ် (၁၁)", "speaker": "ဆရာတော် ဦးဝါယမသာရ", "url": "https://drive.google.com/uc?export=download&id=1tYPUmoFmFS4gJEszHSYySTzUdIafl9Qh", "cover": "covers/Picsart_26-12-28_01-48-04-309~2.jpg"}
+  {
+    "id": "pdfwy1",
+    "catId": "wayama",
+    "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ",
+    "title": "အရှင်ဝါယာမသာရ စာအုပ် (၁)",
+    "speaker": "ဆရာတော် ဦးဝါယမသာရ",
+    "url": "https://drive.google.com/uc?export=download&id=1uOHXYmUpz72qeFgQIvrqyjtRsRMdxPXf",
+    "cover": "covers/Screenshot_20261228-013741~2.jpg"
+  },
+  {
+    "id": "pdfwy2",
+    "catId": "wayama",
+    "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ",
+    "title": "အရှင်ဝါယာမသာရ စာအုပ် (၂)",
+    "speaker": "ဆရာတော် ဦးဝါယမသာရ",
+    "url": "https://drive.google.com/uc?export=download&id=1wgWfrj5HA3_P6jDt9d3TpUmyD4Dc9Mjo",
+    "cover": "covers/Screenshot_20261228-013817~2.jpg"
+  },
+  {
+    "id": "pdfwy3",
+    "catId": "wayama",
+    "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ",
+    "title": "အရှင်ဝါယာမသာရ စာအုပ် (၃)",
+    "speaker": "ဆရာတော် ဦးဝါယမသာရ",
+    "url": "https://drive.google.com/uc?export=download&id=1W9xJxJSkK2h1Y3plDUwuu1YsYhFenVXW",
+    "cover": "covers/Screenshot_20261228-013853~2.jpg"
+  },
+  {
+    "id": "pdfwy4",
+    "catId": "wayama",
+    "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ",
+    "title": "အရှင်ဝါယာမသာရ စာအုပ် (၄)",
+    "speaker": "ဆရာတော် ဦးဝါယမသာရ",
+    "url": "https://drive.google.com/uc?export=download&id=1lPMW4eyU8Jt3ZvgNzJhjNAgdTs1LHpq0",
+    "cover": "covers/Screenshot_20261228-013939~2.jpg"
+  },
+  {
+    "id": "pdfwy5",
+    "catId": "wayama",
+    "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ",
+    "title": "အရှင်ဝါယာမသာရ စာအုပ် (၅)",
+    "speaker": "ဆရာတော် ဦးဝါယမသာရ",
+    "url": "https://drive.google.com/uc?export=download&id=1rEYI23WvJn2bSQG9KT7Q8mSH7EHchNGS",
+    "cover": "covers/Screenshot_20261228-014019~2.jpg"
+  },
+  {
+    "id": "pdfwy6",
+    "catId": "wayama",
+    "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ",
+    "title": "အရှင်ဝါယာမသာရ စာအုပ် (၆)",
+    "speaker": "ဆရာတော် ဦးဝါယမသာရ",
+    "url": "https://drive.google.com/uc?export=download&id=1mFC_c0jUdg70CE22gG6A25SNgEjx44oi",
+    "cover": "covers/Picsart_26-12-28_01-43-46-728~2.jpg"
+  },
+  {
+    "id": "pdfwy7",
+    "catId": "wayama",
+    "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ",
+    "title": "အရှင်ဝါယာမသာရ စာအုပ် (၇)",
+    "speaker": "ဆရာတော် ဦးဝါယမသာရ",
+    "url": "https://drive.google.com/uc?export=download&id=1mz4r68-DwQbjFVXJ6NjANtZr6dfAcbEa",
+    "cover": "covers/Picsart_26-12-28_01-44-31-565~2.jpg"
+  },
+  {
+    "id": "pdfwy8",
+    "catId": "wayama",
+    "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ",
+    "title": "အရှင်ဝါယာမသာရ စာအုပ် (၈)",
+    "speaker": "ဆရာတော် ဦးဝါယမသာရ",
+    "url": "https://drive.google.com/uc?export=download&id=1A28FactElMM8sKEWtZgibaY2JdaVQ57A",
+    "cover": "covers/Picsart_26-12-28_01-45-12-855~2.jpg"
+  },
+  {
+    "id": "pdfwy9",
+    "catId": "wayama",
+    "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ",
+    "title": "အရှင်ဝါယာမသာရ စာအုပ် (၉)",
+    "speaker": "ဆရာတော် ဦးဝါယမသာရ",
+    "url": "https://drive.google.com/uc?export=download&id=1loiaMvt-pzwiLAkRq7zNr0UnfqycQOl6",
+    "cover": "covers/Picsart_26-12-28_01-46-15-949~2.jpg"
+  },
+  {
+    "id": "pdfwy10",
+    "catId": "wayama",
+    "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ",
+    "title": "ပဋ္ဌာန်းပစ္စယနိဒ္ဒေသ သင်တန်း (ကမ္ဘာအေး)",
+    "speaker": "ဆရာတော် ဦးဝါယမသာရ",
+    "url": "https://drive.google.com/uc?export=download&id=1c_M55M16Ilyu3ECzrgQEXflqNtxql1Ka",
+    "cover": "covers/Picsart_26-12-28_01-46-40-549~2.jpg"
+  },
+  {
+    "id": "pdfwy11",
+    "catId": "wayama",
+    "cat": "အရှင်ဝါယာမသာရ စာအုပ်များ",
+    "title": "အရှင်ဝါယာမသာရ စာအုပ် (၁၁)",
+    "speaker": "ဆရာတော် ဦးဝါယမသာရ",
+    "url": "https://drive.google.com/uc?export=download&id=1tYPUmoFmFS4gJEszHSYySTzUdIafl9Qh",
+    "cover": "covers/Picsart_26-12-28_01-48-04-309~2.jpg"
+  },
+  {
+    "id": "zawtika-pdf-l1-my",
+    "catId": "l1",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) ပထမဆင့်",
+    "title": "အဘိဓမ္မဓရ အကြိုစာမေးပွဲ — ပထမဆင့် (မြန်မာ)",
+    "speaker": "ပါမောက္ခချုပ်ဆရာတော် ဒေါက်တာဇောတိက",
+    "url": "https://preabhidhammadhara.org/wp-content/themes/preabhidhammadhara/assets/pdfs/level-1-my.pdf"
+  },
+  {
+    "id": "zawtika-pdf-l1-en",
+    "catId": "l1",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) ပထမဆင့်",
+    "title": "Pre-Abhidhammadhara Exam — Level 1 (English)",
+    "speaker": "ပါမောက္ခချုပ်ဆရာတော် ဒေါက်တာဇောတိက",
+    "url": "https://preabhidhammadhara.org/wp-content/themes/preabhidhammadhara/assets/pdfs/level-1-en.pdf"
+  },
+  {
+    "id": "zawtika-pdf-l2-my",
+    "catId": "l2",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) ဒုတိယဆင့်",
+    "title": "အဘိဓမ္မဓရ အကြိုစာမေးပွဲ — ဒုတိယဆင့် (မြန်မာ)",
+    "speaker": "ပါမောက္ခချုပ်ဆရာတော် ဒေါက်တာဇောတိက",
+    "url": "https://preabhidhammadhara.org/wp-content/themes/preabhidhammadhara/assets/pdfs/level-2-my.pdf"
+  },
+  {
+    "id": "zawtika-pdf-l2-en",
+    "catId": "l2",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) ဒုတိယဆင့်",
+    "title": "Pre-Abhidhammadhara Exam — Level 2 (English)",
+    "speaker": "ပါမောက္ခချုပ်ဆရာတော် ဒေါက်တာဇောတိက",
+    "url": "https://preabhidhammadhara.org/wp-content/themes/preabhidhammadhara/assets/pdfs/level-2-en.pdf"
+  },
+  {
+    "id": "zawtika-pdf-l3-my",
+    "catId": "l3",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) တတိယဆင့်",
+    "title": "အဘိဓမ္မဓရ အကြိုစာမေးပွဲ — တတိယဆင့် (မြန်မာ)",
+    "speaker": "ပါမောက္ခချုပ်ဆရာတော် ဒေါက်တာဇောတိက",
+    "url": "https://preabhidhammadhara.org/wp-content/themes/preabhidhammadhara/assets/pdfs/level-3-my.pdf"
+  },
+  {
+    "id": "zawtika-pdf-l3-en",
+    "catId": "l3",
+    "cat": "အဘိဓမ္မာ (ရိုးရိုး) တတိယဆင့်",
+    "title": "Pre-Abhidhammadhara Exam — Level 3 (English)",
+    "speaker": "ပါမောက္ခချုပ်ဆရာတော် ဒေါက်တာဇောတိက",
+    "url": "https://preabhidhammadhara.org/wp-content/themes/preabhidhammadhara/assets/pdfs/level-3-en.pdf"
+  }
 ];
